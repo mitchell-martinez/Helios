@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "calculator",
+  "name": "Calculator",
+  "version": "0.1.0",
+  "entry": "CalculatorPanel",
+  "category": "utility",
+  "capabilities": [],
+  "ui": {
+    "showInLauncher": true,
+    "showInTaskbar": true,
+    "defaultWindow": {
+      "width": 320,
+      "height": 420
+    }
+  }
+}

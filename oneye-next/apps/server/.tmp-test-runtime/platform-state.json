@@ -1,0 +1,127 @@
+{
+  "users": [
+    {
+      "id": "cd5f1bdb-a119-4bc9-a7c7-fa3061dabf64",
+      "username": "owner",
+      "displayName": "Owner",
+      "role": "owner",
+      "passwordHash": "scrypt$33ca9bd3b919e8302fd667fa7e5761c8$4f6e8b24bb00d58ab0981a576a9f2358430c289d3f78bbd0b7d664c12f254d0d1933be1a640a6eedf9afee949c0450c7d414dabf1b356970c82b6d3f36be907c",
+      "createdAt": "2026-04-27T12:44:54.508Z"
+    },
+    {
+      "id": "2d794912-7531-49d3-9b06-9f83eedacad6",
+      "username": "admin",
+      "displayName": "Admin",
+      "role": "admin",
+      "passwordHash": "scrypt$58f70908a6e7d02473969968d95e69e4$cf47c64e689d14e2fa6ecc9de801d829c0c80288362eca2e77bb803603e9d4587e5247c2a8f2b26ae5545b5aca0c45833f8be7d7e79418861e1bce90d0264d01",
+      "createdAt": "2026-04-27T12:44:54.508Z"
+    },
+    {
+      "id": "a593fd21-55f6-44d9-b7bb-79d872bcbe91",
+      "username": "member",
+      "displayName": "Member",
+      "role": "member",
+      "passwordHash": "scrypt$4b4de81df4816bf29a89010386289968$c0ea189149b6c1bd487e23725792a7a71b49a0509047a3169b979189bfad683d00a137b24baa53492e830b1a81420298145cb0242a80746f614b750e79650bbc",
+      "createdAt": "2026-04-27T12:44:54.508Z"
+    },
+    {
+      "id": "c0bcbd39-bc5c-468a-8c5a-34a4aad3b33a",
+      "username": "viewer",
+      "displayName": "Viewer",
+      "role": "viewer",
+      "passwordHash": "scrypt$ec131e43049350183ffa3aa9d9c9bfd1$9ed9f9c8d51d4faf79b6c5eccf4d547b6d985e7b849cbc307b47e0cb83e361e1b9f9b18ec3ec4be50e1553d7b85ba3a91b2f171ec8e2123b193b3278431f6caa",
+      "createdAt": "2026-04-27T12:44:54.508Z"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "2e885229-16f1-404d-a9ce-c99113596046",
+      "userId": "cd5f1bdb-a119-4bc9-a7c7-fa3061dabf64",
+      "createdAt": "2026-04-27T12:44:54.716Z",
+      "lastSeenAt": "2026-04-27T12:44:54.805Z",
+      "expiresAt": "2026-04-27T13:44:54.716Z"
+    }
+  ],
+  "theme": {
+    "tokens": {
+      "schemaVersion": "1.0.0",
+      "themeId": "owner-theme",
+      "colors": {
+        "surface": {
+          "base": "#f4f6f8",
+          "muted": "#e3e8ee",
+          "subtle": "#d3dae4",
+          "contrast": "#1f2a35"
+        },
+        "text": {
+          "base": "#1f2a35",
+          "muted": "#3a4b5c",
+          "subtle": "#5a6b7d",
+          "contrast": "#f8fbff"
+        },
+        "accent": {
+          "base": "#0a7ea4",
+          "muted": "#0d95c0",
+          "subtle": "#66c4e0",
+          "contrast": "#ffffff"
+        },
+        "danger": {
+          "base": "#c0392b",
+          "muted": "#d35445",
+          "subtle": "#eb8f84",
+          "contrast": "#ffffff"
+        },
+        "success": {
+          "base": "#2e7d32",
+          "muted": "#3d9741",
+          "subtle": "#88cb8b",
+          "contrast": "#ffffff"
+        }
+      },
+      "typography": {
+        "fontFamilySans": "'IBM Plex Sans', 'Segoe UI', sans-serif",
+        "fontFamilyMono": "'IBM Plex Mono', 'Consolas', monospace",
+        "scaleBase": 16
+      },
+      "spacing": {
+        "unit": 8,
+        "radiusSm": "4px",
+        "radiusMd": "8px",
+        "radiusLg": "14px"
+      },
+      "motion": {
+        "durationFast": "120ms",
+        "durationNormal": "220ms",
+        "durationSlow": "360ms",
+        "easingStandard": "cubic-bezier(0.2, 0.8, 0.2, 1)"
+      },
+      "appExtensions": {}
+    },
+    "updatedAt": "2026-04-27T12:44:54.735Z",
+    "updatedBy": "cd5f1bdb-a119-4bc9-a7c7-fa3061dabf64"
+  },
+  "auditLogs": [
+    {
+      "id": "5f818c99-f8b4-4517-ba85-06822744c493",
+      "createdAt": "2026-04-27T12:44:54.717Z",
+      "action": "auth.login",
+      "status": "success",
+      "actorUserId": "cd5f1bdb-a119-4bc9-a7c7-fa3061dabf64",
+      "requestId": "req-1",
+      "metadata": {
+        "username": "owner"
+      }
+    },
+    {
+      "id": "8bb46b16-e151-4097-821f-726a42e4ef3b",
+      "createdAt": "2026-04-27T12:44:54.743Z",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "cd5f1bdb-a119-4bc9-a7c7-fa3061dabf64",
+      "requestId": "req-3",
+      "metadata": {
+        "themeId": "owner-theme"
+      }
+    }
+  ]
+}

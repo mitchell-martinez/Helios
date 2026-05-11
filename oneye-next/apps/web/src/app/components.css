@@ -1,0 +1,760 @@
+/* Modern Component Library - following accessibility and design best practices */
+
+/* ============================================================================
+   BUTTON COMPONENT SYSTEM
+   ============================================================================ */
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	padding: 0.5rem 1rem;
+	border: none;
+	border-radius: var(--radius-md);
+	font-family: var(--font-sans);
+	font-size: 0.95rem;
+	font-weight: 500;
+	cursor: pointer;
+	transition: all var(--motion-normal) var(--easing-standard);
+	position: relative;
+	white-space: nowrap;
+	user-select: none;
+	text-decoration: none;
+	outline: none;
+}
+
+/* Primary button: main action */
+.btn-primary {
+	background: var(--color-accent);
+	color: var(--color-accent-contrast);
+	box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover:not(:disabled) {
+	background: color-mix(in srgb, var(--color-accent) 85%, #000 15%);
+	box-shadow: var(--shadow-md);
+	transform: translateY(-1px);
+}
+
+.btn-primary:active:not(:disabled) {
+	transform: translateY(0);
+	box-shadow: var(--shadow-xs);
+}
+
+/* Secondary button: alternative action */
+.btn-secondary {
+	background: transparent;
+	color: var(--color-accent);
+	border: var(--border-width-regular) solid var(--color-accent);
+	box-shadow: var(--shadow-xs);
+}
+
+.btn-secondary:hover:not(:disabled) {
+	background: color-mix(in srgb, var(--color-accent) 8%, transparent 92%);
+	box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:active:not(:disabled) {
+	background: color-mix(in srgb, var(--color-accent) 12%, transparent 88%);
+}
+
+/* Ghost button: minimal style */
+.btn-ghost {
+	background: transparent;
+	color: var(--color-text);
+	border: none;
+}
+
+.btn-ghost:hover:not(:disabled) {
+	background: color-mix(in srgb, var(--color-surface-muted) 60%, transparent 40%);
+}
+
+.btn-ghost:active:not(:disabled) {
+	background: color-mix(in srgb, var(--color-surface-muted) 80%, transparent 20%);
+}
+
+/* Danger button: destructive action */
+.btn-danger {
+	background: #c0392b;
+	color: white;
+	box-shadow: var(--shadow-sm);
+}
+
+.btn-danger:hover:not(:disabled) {
+	background: #a93226;
+	box-shadow: var(--shadow-md);
+}
+
+.btn-danger:active:not(:disabled) {
+	box-shadow: var(--shadow-xs);
+}
+
+/* Size variants */
+.btn-sm {
+	padding: 0.35rem 0.65rem;
+	font-size: 0.85rem;
+}
+
+.btn-lg {
+	padding: 0.7rem 1.4rem;
+	font-size: 1.05rem;
+}
+
+/* State: disabled */
+.btn:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+/* State: focus visible */
+.btn:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 2px;
+	box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.18);
+}
+
+/* Loading state */
+.btn.is-loading {
+	pointer-events: none;
+	opacity: 0.7;
+}
+
+/* ============================================================================
+   INPUT COMPONENT SYSTEM
+   ============================================================================ */
+
+.input-field {
+	position: relative;
+	display: grid;
+	gap: 0.35rem;
+}
+
+.input-field label {
+	font-size: 0.9rem;
+	font-weight: 500;
+	color: var(--color-text);
+}
+
+.input-field input,
+.input-field textarea,
+.input-field select {
+	padding: 0.6rem 0.8rem;
+	border: 1px solid var(--color-surface-muted);
+	border-radius: var(--radius-md);
+	font-family: inherit;
+	font-size: 0.95rem;
+	color: var(--color-text);
+	background: white;
+	transition: all var(--motion-normal);
+	outline: none;
+}
+
+.input-field input::placeholder,
+.input-field textarea::placeholder {
+	color: var(--color-text-muted);
+}
+
+.input-field input:hover,
+.input-field textarea:hover,
+.input-field select:hover {
+	border-color: color-mix(in srgb, var(--color-surface-muted) 80%, #000 20%);
+}
+
+.input-field input:focus,
+.input-field textarea:focus,
+.input-field select:focus {
+	border-color: var(--color-accent);
+	box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+	background: white;
+}
+
+.input-field input:disabled,
+.input-field textarea:disabled,
+.input-field select:disabled {
+	background: var(--color-surface);
+	color: var(--color-text-muted);
+	cursor: not-allowed;
+	opacity: 0.65;
+}
+
+.input-field.is-error input,
+.input-field.is-error textarea {
+	border-color: #c0392b;
+}
+
+.input-field.is-error input:focus,
+.input-field.is-error textarea:focus {
+	box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.1);
+}
+
+.input-helper-text {
+	font-size: 0.8rem;
+	color: var(--color-text-muted);
+	margin-top: 0.25rem;
+}
+
+.input-field.is-error .input-helper-text {
+	color: #c0392b;
+}
+
+/* ============================================================================
+   CARD & SECTION COMPONENTS
+   ============================================================================ */
+
+.card {
+	padding: 1rem;
+	background: white;
+	border: 1px solid var(--color-surface-muted);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-sm);
+	transition: all var(--motion-normal);
+}
+
+.card:hover {
+	box-shadow: var(--shadow-md);
+	border-color: color-mix(in srgb, var(--color-surface-muted) 80%, #000 20%);
+}
+
+.card-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 0 0 0.75rem 0;
+	border-bottom: 1px solid var(--color-surface-muted);
+	margin-bottom: 0.75rem;
+}
+
+.card-title {
+	margin: 0;
+	font-size: 1.05rem;
+	font-weight: 600;
+	color: var(--color-text);
+}
+
+.card-subtitle {
+	margin: 0;
+	font-size: 0.9rem;
+	color: var(--color-text-muted);
+}
+
+.card-content {
+	display: grid;
+	gap: 0.75rem;
+}
+
+.card-footer {
+	display: flex;
+	gap: 0.5rem;
+	padding-top: 0.75rem;
+	margin-top: 0.75rem;
+	border-top: 1px solid var(--color-surface-muted);
+	justify-content: flex-end;
+}
+
+.section {
+	display: grid;
+	gap: 1rem;
+	padding: 1rem;
+	background: white;
+	border-radius: var(--radius-md);
+	border: 1px solid var(--color-surface-muted);
+}
+
+.section-title {
+	margin: 0;
+	font-size: 1.1rem;
+	font-weight: 600;
+	color: var(--color-text);
+	padding-bottom: 0.75rem;
+	border-bottom: 2px solid var(--color-accent);
+}
+
+/* ============================================================================
+   BADGE & STATUS COMPONENTS
+   ============================================================================ */
+
+.badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	padding: 0.25rem 0.65rem;
+	border-radius: var(--radius-full);
+	font-size: 0.8rem;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.badge-primary {
+	background: color-mix(in srgb, var(--color-accent) 15%, transparent 85%);
+	color: var(--color-accent);
+}
+
+.badge-success {
+	background: color-mix(in srgb, #2e7d32 15%, transparent 85%);
+	color: #2e7d32;
+}
+
+.badge-warning {
+	background: color-mix(in srgb, #f39c12 15%, transparent 85%);
+	color: #f39c12;
+}
+
+.badge-danger {
+	background: color-mix(in srgb, #c0392b 15%, transparent 85%);
+	color: #c0392b;
+}
+
+.badge-disabled {
+	background: color-mix(in srgb, #bdc3c7 15%, transparent 85%);
+	color: #7f8c8d;
+}
+
+.status-indicator {
+	display: inline-block;
+	width: 0.5rem;
+	height: 0.5rem;
+	border-radius: var(--radius-full);
+	animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.status-indicator.is-online {
+	background: #2e7d32;
+}
+
+.status-indicator.is-offline {
+	background: #bdc3c7;
+	animation: none;
+}
+
+.status-indicator.is-busy {
+	background: #f39c12;
+}
+
+@keyframes pulse {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0.5; }
+}
+
+/* ============================================================================
+   LIST & TABLE COMPONENTS
+   ============================================================================ */
+
+.list-group {
+	display: grid;
+	gap: 0;
+	border: 1px solid var(--color-surface-muted);
+	border-radius: var(--radius-md);
+	overflow: hidden;
+}
+
+.list-item {
+	padding: 0.75rem 1rem;
+	background: white;
+	border-bottom: 1px solid var(--color-surface-muted);
+	transition: all var(--motion-normal);
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.list-item:last-child {
+	border-bottom: none;
+}
+
+.list-item:hover {
+	background: var(--color-surface);
+}
+
+.list-item.is-selected {
+	background: color-mix(in srgb, var(--color-accent) 10%, white 90%);
+	border-left: 3px solid var(--color-accent);
+	padding-left: calc(1rem - 3px);
+}
+
+.list-item-primary {
+	flex: 1;
+	font-weight: 500;
+	color: var(--color-text);
+}
+
+.list-item-secondary {
+	font-size: 0.85rem;
+	color: var(--color-text-muted);
+}
+
+/* ============================================================================
+   DIALOG & OVERLAY COMPONENTS
+   ============================================================================ */
+
+.dialog-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	background: rgba(10, 20, 35, 0.5);
+	display: grid;
+	place-items: center;
+	animation: fadeIn var(--motion-normal);
+}
+
+.dialog {
+	background: white;
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-xl);
+	max-width: 90vw;
+	max-height: 90vh;
+	overflow: auto;
+	animation: scaleIn var(--motion-normal);
+}
+
+.dialog-header {
+	padding: 1.5rem;
+	border-bottom: 1px solid var(--color-surface-muted);
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.dialog-title {
+	margin: 0;
+	font-size: 1.25rem;
+	font-weight: 600;
+	color: var(--color-text);
+}
+
+.dialog-body {
+	padding: 1.5rem;
+}
+
+.dialog-footer {
+	padding: 1.5rem;
+	border-top: 1px solid var(--color-surface-muted);
+	display: flex;
+	gap: 0.75rem;
+	justify-content: flex-end;
+}
+
+/* ============================================================================
+   LAYOUT UTILITY CLASSES
+   ============================================================================ */
+
+.flex-center {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.flex-between {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.flex-col {
+	display: flex;
+	flex-direction: column;
+}
+
+.gap-xs { gap: 0.25rem; }
+.gap-sm { gap: 0.5rem; }
+.gap-md { gap: 0.75rem; }
+.gap-lg { gap: 1rem; }
+.gap-xl { gap: 1.5rem; }
+
+.p-xs { padding: 0.25rem; }
+.p-sm { padding: 0.5rem; }
+.p-md { padding: 0.75rem; }
+.p-lg { padding: 1rem; }
+.p-xl { padding: 1.5rem; }
+
+.m-xs { margin: 0.25rem; }
+.m-sm { margin: 0.5rem; }
+.m-md { margin: 0.75rem; }
+.m-lg { margin: 1rem; }
+.m-xl { margin: 1.5rem; }
+
+/* ============================================================================
+   ANIMATION & TRANSITION UTILITIES
+   ============================================================================ */
+
+@keyframes fadeIn {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+	from { opacity: 1; }
+	to { opacity: 0; }
+}
+
+@keyframes slideUp {
+	from { transform: translateY(1rem); opacity: 0; }
+	to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideDown {
+	from { transform: translateY(-1rem); opacity: 0; }
+	to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes scaleIn {
+	from { transform: scale(0.95); opacity: 0; }
+	to { transform: scale(1); opacity: 1; }
+}
+
+.animate-fadeIn {
+	animation: fadeIn var(--motion-normal);
+}
+
+.animate-slideUp {
+	animation: slideUp var(--motion-normal);
+}
+
+.panel-animate {
+	animation: slideUp var(--motion-normal) var(--easing-out);
+}
+
+.interactive-lift {
+	transition: transform var(--motion-fast) var(--easing-standard), box-shadow var(--motion-fast) var(--easing-standard);
+}
+
+.interactive-lift:hover {
+	transform: translateY(-2px);
+	box-shadow: var(--shadow-md);
+}
+
+.interactive-lift:active {
+	transform: translateY(0);
+	box-shadow: var(--shadow-sm);
+}
+
+.pressable {
+	transition: transform var(--motion-fast) var(--easing-standard);
+}
+
+.pressable:active {
+	transform: scale(0.98);
+}
+
+.stagger-reveal > * {
+	opacity: 0;
+	animation: slideUp var(--motion-normal) var(--easing-out) forwards;
+}
+
+.stagger-reveal > *:nth-child(1) { animation-delay: 40ms; }
+.stagger-reveal > *:nth-child(2) { animation-delay: 80ms; }
+.stagger-reveal > *:nth-child(3) { animation-delay: 120ms; }
+.stagger-reveal > *:nth-child(4) { animation-delay: 160ms; }
+.stagger-reveal > *:nth-child(5) { animation-delay: 200ms; }
+
+.tab-nav {
+	display: flex;
+	gap: 0.5rem;
+	margin-bottom: 2rem;
+	border-bottom: 2px solid var(--color-surface-muted);
+	overflow-x: auto;
+	padding-bottom: 0.125rem;
+}
+
+.tab-trigger {
+	position: relative;
+	padding: 0.75rem 1rem;
+	background: transparent;
+	color: var(--color-text-muted);
+	border: none;
+	cursor: pointer;
+	font-size: 1rem;
+	font-weight: 500;
+	text-transform: capitalize;
+	transition: color var(--motion-fast) var(--easing-standard), transform var(--motion-fast) var(--easing-standard);
+	white-space: nowrap;
+}
+
+.tab-trigger::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -2px;
+	height: 3px;
+	background: var(--color-accent);
+	transform: scaleX(0);
+	transform-origin: center;
+	transition: transform var(--motion-fast) var(--easing-out);
+}
+
+.tab-trigger:hover {
+	color: var(--color-text);
+	transform: translateY(-1px);
+}
+
+.tab-trigger.is-active {
+	color: var(--color-accent);
+	font-weight: 600;
+}
+
+.tab-trigger.is-active::after {
+	transform: scaleX(1);
+}
+
+.tab-trigger:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 2px;
+	border-radius: var(--radius-sm);
+}
+
+.transition-colors {
+	transition: color, background-color var(--motion-normal);
+}
+
+.transition-all {
+	transition: all var(--motion-normal);
+}
+
+/* ============================================================================
+   ACCESSIBILITY & FOCUS UTILITIES
+   ============================================================================ */
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border-width: 0;
+}
+
+.focus-visible-ring {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 2px;
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+	position: absolute;
+	top: -40px;
+	left: 0;
+	background: var(--color-accent);
+	color: white;
+	padding: 0.5rem 1rem;
+	text-decoration: none;
+	z-index: 100;
+	border-radius: var(--radius-md);
+}
+
+.skip-link:focus {
+	top: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* ============================================================================
+   STATE & FEEDBACK COMPONENTS
+   ============================================================================ */
+
+.alert {
+	padding: 1rem;
+	border-radius: var(--radius-md);
+	border-left: 4px solid;
+	display: flex;
+	gap: 0.75rem;
+	animation: slideDown var(--motion-normal);
+}
+
+.alert-success {
+	background: color-mix(in srgb, #2e7d32 10%, white 90%);
+	border-color: #2e7d32;
+	color: #1a4620;
+}
+
+.alert-error {
+	background: color-mix(in srgb, #c0392b 10%, white 90%);
+	border-color: #c0392b;
+	color: #7a251d;
+}
+
+.alert-warning {
+	background: color-mix(in srgb, #f39c12 10%, white 90%);
+	border-color: #f39c12;
+	color: #6b4d0f;
+}
+
+.alert-info {
+	background: color-mix(in srgb, #8f98a3 12%, white 88%);
+	border-color: #8f98a3;
+	color: #2c333b;
+}
+
+.loading-spinner {
+	display: inline-block;
+	width: 1rem;
+	height: 1rem;
+	border: 2px solid var(--color-surface-muted);
+	border-top-color: var(--color-accent);
+	border-radius: var(--radius-full);
+	animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+	to { transform: rotate(360deg); }
+}
+
+.skeleton {
+	background: linear-gradient(90deg, var(--color-surface) 25%, var(--color-surface-muted) 50%, var(--color-surface) 75%);
+	background-size: 200% 100%;
+	animation: loading 2s infinite;
+	border-radius: var(--radius-md);
+}
+
+@keyframes loading {
+	0% { background-position: 200% 0; }
+	100% { background-position: -200% 0; }
+}
+
+/* ============================================================================
+   DARK MODE SUPPORT (when available)
+   ============================================================================ */
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--color-surface: #1a1f28;
+		--color-surface-muted: #242b36;
+		--color-text: #e4edf5;
+		--color-text-muted: #a8b5c4;
+	}
+
+	.card,
+	.section,
+	.input-field input,
+	.input-field textarea,
+	.dialog {
+		background: #1a1f28;
+		color: #e4edf5;
+		border-color: #242b36;
+	}
+
+	.input-field input:focus,
+	.input-field textarea:focus {
+		background: #242b36;
+	}
+
+	.list-item {
+		background: #1a1f28;
+	}
+
+	.list-item:hover {
+		background: #242b36;
+	}
+}

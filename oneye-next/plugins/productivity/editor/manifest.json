@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "editor",
+  "name": "Text Editor",
+  "version": "0.1.0",
+  "entry": "EditorPanel",
+  "category": "productivity",
+  "capabilities": ["filesystem.read", "filesystem.write"],
+  "ui": {
+    "showInLauncher": true,
+    "showInTaskbar": true,
+    "defaultWindow": {
+      "width": 900,
+      "height": 600,
+      "minWidth": 400,
+      "minHeight": 300
+    }
+  }
+}
