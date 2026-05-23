@@ -1,5 +1,17 @@
 import { create } from 'zustand';
 
+type RestorableWindowState = {
+	appId: string;
+	title: string;
+	x: number;
+	y: number;
+	width: number;
+	height: number;
+	zIndex: number;
+	minimized: boolean;
+	maximized: boolean;
+};
+
 export type ProcessStatus = 'running' | 'minimized' | 'terminated';
 
 export type WindowInstance = {
@@ -36,6 +48,7 @@ type ShellState = {
 	toggleMaximizeWindow: (windowId: string) => void;
 	restoreWindow: (windowId: string) => void;
 	terminateWindow: (windowId: string) => void;
+	restoreWorkspaceSession: (windows: RestorableWindowState[]) => void;
 };
 
 const MIN_WINDOW_WIDTH = 360;
@@ -204,5 +217,30 @@ export const useShellStore = create<ShellState>((set, get) => ({
 		set((state) => ({
 			windows: state.windows.filter((windowItem) => windowItem.id !== windowId),
 		}));
+	},
+	restoreWorkspaceSession: (windows) => {
+		const now = Date.now();
+		const normalized = windows
+			.slice()
+			.sort((left, right) => left.zIndex - right.zIndex)
+			.map((windowState, index) => ({
+				id: crypto.randomUUID(),
+				processId: crypto.randomUUID(),
+				appId: windowState.appId,
+				title: windowState.title,
+				createdAt: now,
+				lastFocusedAt: now + index,
+				processStatus: windowState.minimized ? ('minimized' as const) : ('running' as const),
+				x: windowState.x,
+				y: windowState.y,
+				width: Math.max(MIN_WINDOW_WIDTH, windowState.width),
+				height: Math.max(MIN_WINDOW_HEIGHT, windowState.height),
+				zIndex: Math.max(1, index + 1),
+				minimized: windowState.minimized,
+				maximized: windowState.maximized,
+				restoreBounds: null,
+			}));
+
+		set({ windows: normalized });
 	},
 }));

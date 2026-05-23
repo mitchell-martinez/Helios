@@ -128,6 +128,9 @@ export function ControlCenterPanel({
 	const [passwordStatus, setPasswordStatus] = useState<string | null>(null);
 	const [passwordError, setPasswordError] = useState<string | null>(null);
 	const [activePage, setActivePage] = useState<ControlPage>('overview');
+	const [startupAppIds, setStartupAppIds] = useState<string[]>(
+		desktopPreferences?.startupAppIds ?? [],
+	);
 
 	const installedCount = useMemo(
 		() => catalog.filter((app) => app.installed).length,
@@ -162,6 +165,10 @@ export function ControlCenterPanel({
 			setWallpaperFilePath(desktopPreferences.wallpaper.value);
 		}
 	}, [desktopPreferences]);
+
+	useEffect(() => {
+		setStartupAppIds(desktopPreferences?.startupAppIds ?? []);
+	}, [desktopPreferences?.startupAppIds]);
 
 	async function loadCatalog(): Promise<void> {
 		setCatalogLoading(true);
@@ -465,6 +472,37 @@ export function ControlCenterPanel({
 		}
 	}
 
+	async function persistStartupApps(nextStartupAppIds: string[]): Promise<void> {
+		setDesktopBusy(true);
+		setDesktopActionError(null);
+		setDesktopActionStatus(null);
+		try {
+			await apiPatch<UserDesktopPreferences, { appIds: string[] }>(
+				'/api/user/preferences/startup-apps',
+				{ appIds: nextStartupAppIds },
+			);
+			setStartupAppIds(nextStartupAppIds);
+			setDesktopActionStatus('Startup apps updated.');
+			onDesktopPreferencesChanged();
+		} catch (error) {
+			setDesktopActionError(
+				error instanceof Error
+					? error.message
+					: 'Could not update startup apps',
+			);
+		} finally {
+			setDesktopBusy(false);
+		}
+	}
+
+	async function handleToggleStartupApp(appId: string): Promise<void> {
+		const nextStartupAppIds = startupAppIds.includes(appId)
+			? startupAppIds.filter((current) => current !== appId)
+			: [...startupAppIds, appId];
+
+		await persistStartupApps(nextStartupAppIds);
+	}
+
 	return (
 		<div className='control-panel'>
 			<nav className='control-nav' aria-label='Control Centre pages'>
@@ -766,6 +804,29 @@ export function ControlCenterPanel({
 										Reset
 									</button>
 								</div>
+							</div>
+
+							<div className='desktop-customization-group'>
+								<h4>Startup Apps</h4>
+								{installedApps.length === 0 ? (
+									<p>No installed apps available for startup.</p>
+								) : (
+									<div className='desktop-startup-list'>
+										{installedApps.map((app) => (
+											<label key={`startup-${app.id}`} className='desktop-startup-item'>
+												<input
+													type='checkbox'
+													checked={startupAppIds.includes(app.id)}
+													onChange={() => {
+														void handleToggleStartupApp(app.id);
+													}}
+													disabled={desktopBusy}
+												/>
+												<span>{app.name}</span>
+											</label>
+										))}
+									</div>
+								)}
 							</div>
 
 							<div className='desktop-customization-group'>

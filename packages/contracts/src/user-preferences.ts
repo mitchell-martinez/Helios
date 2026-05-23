@@ -82,10 +82,30 @@ export const desktopWidgetSchema = z.object({
 });
 export type DesktopWidget = z.infer<typeof desktopWidgetSchema>;
 
+export const desktopWorkspaceWindowSchema = z.object({
+	appId: z.string().min(1).max(128),
+	title: z.string().min(1).max(120),
+	x: z.number().int(),
+	y: z.number().int(),
+	width: z.number().int().positive(),
+	height: z.number().int().positive(),
+	minimized: z.boolean().default(false),
+	maximized: z.boolean().default(false),
+	zIndex: z.number().int().nonnegative().default(0),
+});
+export type DesktopWorkspaceWindow = z.infer<typeof desktopWorkspaceWindowSchema>;
+
+export const desktopWorkspaceSessionSchema = z.object({
+	windows: z.array(desktopWorkspaceWindowSchema).default([]),
+});
+export type DesktopWorkspaceSession = z.infer<typeof desktopWorkspaceSessionSchema>;
+
 export const userDesktopPreferencesSchema = z.object({
 	shortcuts: z.array(desktopShortcutSchema).default([]),
 	widgets: z.array(desktopWidgetSchema).default([]),
 	wallpaper: desktopWallpaperSchema.nullable().default(null),
+	startupAppIds: z.array(z.string().min(1).max(128)).default([]),
+	workspaceSession: desktopWorkspaceSessionSchema.default({ windows: [] }),
 	updatedAt: z.string(),
 });
 export type UserDesktopPreferences = z.infer<

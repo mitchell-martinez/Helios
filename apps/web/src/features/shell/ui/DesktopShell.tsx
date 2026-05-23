@@ -2,6 +2,7 @@ import {
 	AppCapability,
 	DesktopPosition,
 	DesktopShortcut,
+	DesktopWorkspaceWindow,
 	DesignTokens,
 	DiscoverableApp,
 	DesktopWallpaperMode,
@@ -308,6 +309,9 @@ export function DesktopShell({
 	const groupHoverTimerRef = useRef<number | null>(null);
 	const showMoreHoverTimerRef = useRef<number | null>(null);
 	const applicationsHoverTimerRef = useRef<number | null>(null);
+	const workspacePersistTimerRef = useRef<number | null>(null);
+	const hasAppliedWorkspaceRef = useRef(false);
+	const lastWorkspaceSnapshotRef = useRef('');
 	const {
 		windows,
 		launchWindow,
@@ -318,6 +322,7 @@ export function DesktopShell({
 		minimizeWindow,
 		toggleMaximizeWindow,
 		restoreWindow,
+		restoreWorkspaceSession,
 	} = useShellStore();
 
 	const canReadDesktopPreferences = grantedCapabilities.includes('desktop.read');
@@ -976,6 +981,14 @@ export function DesktopShell({
 	}
 
 	useEffect(() => {
+		hasAppliedWorkspaceRef.current = false;
+		if (workspacePersistTimerRef.current !== null) {
+			window.clearTimeout(workspacePersistTimerRef.current);
+			workspacePersistTimerRef.current = null;
+		}
+	}, [user.username]);
+
+	useEffect(() => {
 		if (!launchRequest) {
 			return;
 		}
@@ -1022,6 +1035,7 @@ export function DesktopShell({
 		if (!canReadDesktopPreferences) {
 			setDesktopPreferences(null);
 			setWallpaperDataUrl(null);
+			hasAppliedWorkspaceRef.current = false;
 			return;
 		}
 
@@ -1040,6 +1054,125 @@ export function DesktopShell({
 			cancelled = true;
 		};
 	}, [canReadDesktopPreferences, loadDesktopPreferences, user.username]);
+
+	useEffect(() => {
+		if (
+			hasAppliedWorkspaceRef.current ||
+			appsLoading ||
+			!desktopPreferences
+		) {
+			return;
+		}
+
+		const launchableAppById = new Map(
+			apps.filter((app) => app.canLaunch).map((app) => [app.id, app]),
+		);
+
+		const restorableWindows =
+			desktopPreferences.workspaceSession.windows.filter((windowState) =>
+				launchableAppById.has(windowState.appId),
+			);
+		lastWorkspaceSnapshotRef.current = JSON.stringify(
+			restorableWindows.map((windowState) => ({
+				appId: windowState.appId,
+				title: windowState.title,
+				x: windowState.x,
+				y: windowState.y,
+				width: windowState.width,
+				height: windowState.height,
+				minimized: windowState.minimized,
+				maximized: windowState.maximized,
+				zIndex: windowState.zIndex,
+			})),
+		);
+
+		if (restorableWindows.length > 0) {
+			restoreWorkspaceSession(restorableWindows);
+		}
+
+		const restoredAppIds = new Set(restorableWindows.map((windowState) => windowState.appId));
+		for (const appId of desktopPreferences.startupAppIds) {
+			if (restoredAppIds.has(appId)) {
+				continue;
+			}
+
+			const startupApp = launchableAppById.get(appId);
+			if (!startupApp) {
+				continue;
+			}
+
+			launchWindow(startupApp.id, startupApp.name);
+		}
+
+		hasAppliedWorkspaceRef.current = true;
+	}, [
+		apps,
+		appsLoading,
+		desktopPreferences,
+		launchWindow,
+		restoreWorkspaceSession,
+	]);
+
+	useEffect(() => {
+		if (
+			!canWriteDesktopPreferences ||
+			!desktopPreferences ||
+			!hasAppliedWorkspaceRef.current
+		) {
+			return;
+		}
+
+		const snapshot: DesktopWorkspaceWindow[] = windows.map((windowItem) => ({
+			appId: windowItem.appId,
+			title: windowItem.title,
+			x: Math.round(windowItem.x),
+			y: Math.round(windowItem.y),
+			width: Math.round(windowItem.width),
+			height: Math.round(windowItem.height),
+			minimized: windowItem.minimized,
+			maximized: windowItem.maximized,
+			zIndex: Math.round(windowItem.zIndex),
+		}));
+		const snapshotKey = JSON.stringify(snapshot);
+		if (snapshotKey === lastWorkspaceSnapshotRef.current) {
+			return;
+		}
+
+		if (workspacePersistTimerRef.current !== null) {
+			window.clearTimeout(workspacePersistTimerRef.current);
+		}
+
+		workspacePersistTimerRef.current = window.setTimeout(() => {
+			void (async () => {
+				try {
+					const updated = await apiPatch<
+						UserDesktopPreferences,
+						{ workspaceSession: { windows: DesktopWorkspaceWindow[] } }
+					>('/api/user/preferences/workspace-session', {
+						workspaceSession: {
+							windows: snapshot,
+						},
+					});
+					lastWorkspaceSnapshotRef.current = snapshotKey;
+					setDesktopPreferences(updated);
+				} catch {
+					// Persist failures should not interrupt shell interaction.
+				}
+			})();
+			workspacePersistTimerRef.current = null;
+		}, 500);
+
+		return () => {
+			if (workspacePersistTimerRef.current !== null) {
+				window.clearTimeout(workspacePersistTimerRef.current);
+				workspacePersistTimerRef.current = null;
+			}
+		};
+	}, [
+		canWriteDesktopPreferences,
+		desktopPreferences?.workspaceSession.windows.length,
+		windows,
+	]);
 
 	useEffect(() => {
 		const wallpaper = desktopPreferences?.wallpaper;

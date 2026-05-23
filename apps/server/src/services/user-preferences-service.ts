@@ -1,5 +1,6 @@
 import {
 	desktopShortcutSchema,
+	desktopWorkspaceSessionSchema,
 	desktopWidgetSchema,
 	desktopWallpaperSchema,
 	UserDesktopPreferences,
@@ -13,6 +14,10 @@ function createDefaultPreferences(): UserDesktopPreferences {
 		shortcuts: [],
 		widgets: [],
 		wallpaper: null,
+		startupAppIds: [],
+		workspaceSession: {
+			windows: [],
+		},
 		updatedAt: new Date().toISOString(),
 	};
 }
@@ -48,6 +53,8 @@ export async function updateUserPreferences(input: {
 		shortcuts: input.payload.shortcuts,
 		widgets: input.payload.widgets,
 		wallpaper: input.payload.wallpaper,
+		startupAppIds: input.payload.startupAppIds,
+		workspaceSession: input.payload.workspaceSession,
 	});
 	await store.setUserPreferences({
 		userId: input.userId,
@@ -62,6 +69,8 @@ export async function updateUserPreferences(input: {
 			shortcutCount: next.shortcuts.length,
 			widgetCount: next.widgets.length,
 			hasWallpaper: next.wallpaper !== null,
+			startupAppCount: next.startupAppIds.length,
+			workspaceWindowCount: next.workspaceSession.windows.length,
 		},
 	});
 
@@ -115,6 +124,42 @@ export async function updateUserWallpaper(input: {
 		payload: {
 			...current,
 			wallpaper,
+		},
+	});
+}
+
+export async function updateUserStartupApps(input: {
+	userId: string;
+	requestId: string;
+	appIds: unknown;
+}): Promise<UserDesktopPreferences> {
+	const appIds = z.array(z.string().min(1).max(128)).parse(input.appIds);
+	const current = await readUserPreferences(input.userId);
+	return updateUserPreferences({
+		userId: input.userId,
+		requestId: input.requestId,
+		payload: {
+			...current,
+			startupAppIds: appIds,
+		},
+	});
+}
+
+export async function updateUserWorkspaceSession(input: {
+	userId: string;
+	requestId: string;
+	workspaceSession: unknown;
+}): Promise<UserDesktopPreferences> {
+	const workspaceSession = desktopWorkspaceSessionSchema.parse(
+		input.workspaceSession,
+	);
+	const current = await readUserPreferences(input.userId);
+	return updateUserPreferences({
+		userId: input.userId,
+		requestId: input.requestId,
+		payload: {
+			...current,
+			workspaceSession,
 		},
 	});
 }

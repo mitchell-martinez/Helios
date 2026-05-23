@@ -7,7 +7,9 @@ import {
 	readUserPreferences,
 	updateUserPreferences,
 	updateUserShortcuts,
+	updateUserStartupApps,
 	updateUserWallpaper,
+	updateUserWorkspaceSession,
 	updateUserWidgets,
 } from '../services/user-preferences-service';
 
@@ -83,6 +85,48 @@ export async function registerUserPreferencesRoutes(
 					userId: request.heliosContext.userId ?? 'unknown',
 					requestId,
 					shortcuts: (request.body as { shortcuts?: unknown } | null)?.shortcuts,
+				});
+			} catch (error) {
+				return reply.code(400).send(badRequestFromError(error));
+			}
+		},
+	);
+
+	app.patch(
+		'/api/user/preferences/startup-apps',
+		{
+			preHandler: [requireAuthenticated, requireCapability('desktop.write')],
+		},
+		async (request, reply) => {
+			try {
+				const requestId =
+					(request.headers['x-request-id'] as string | undefined) ?? request.id;
+				return updateUserStartupApps({
+					userId: request.heliosContext.userId ?? 'unknown',
+					requestId,
+					appIds: (request.body as { appIds?: unknown } | null)?.appIds,
+				});
+			} catch (error) {
+				return reply.code(400).send(badRequestFromError(error));
+			}
+		},
+	);
+
+	app.patch(
+		'/api/user/preferences/workspace-session',
+		{
+			preHandler: [requireAuthenticated, requireCapability('desktop.write')],
+		},
+		async (request, reply) => {
+			try {
+				const requestId =
+					(request.headers['x-request-id'] as string | undefined) ?? request.id;
+				return updateUserWorkspaceSession({
+					userId: request.heliosContext.userId ?? 'unknown',
+					requestId,
+					workspaceSession:
+						(request.body as { workspaceSession?: unknown } | null)
+							?.workspaceSession,
 				});
 			} catch (error) {
 				return reply.code(400).send(badRequestFromError(error));
