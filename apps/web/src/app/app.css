@@ -1633,6 +1633,65 @@ body {
 	text-align: right;
 }
 
+.task-manager-panel {
+	height: 100%;
+	min-height: 0;
+	display: grid;
+	grid-template-rows: auto 1fr;
+	gap: 0.6rem;
+	color: var(--color-text);
+}
+
+.task-manager-header h3,
+.task-manager-header p {
+	margin: 0;
+}
+
+.task-manager-header p {
+	font-size: 0.82rem;
+	opacity: 0.86;
+}
+
+.task-manager-table-wrap {
+	overflow: auto;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: var(--radius-md);
+	background: rgba(0, 0, 0, 0.2);
+}
+
+.task-manager-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.82rem;
+}
+
+.task-manager-table thead th {
+	text-align: left;
+	padding: 0.4rem 0.5rem;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+	background: rgba(255, 255, 255, 0.04);
+	position: sticky;
+	top: 0;
+	z-index: 1;
+}
+
+.task-manager-table td {
+	padding: 0.42rem 0.5rem;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	vertical-align: middle;
+}
+
+.task-manager-actions {
+	display: flex;
+	gap: 0.35rem;
+	flex-wrap: wrap;
+}
+
+.task-manager-end-task {
+	background: rgba(183, 43, 43, 0.35) !important;
+	border-color: rgba(221, 93, 93, 0.45) !important;
+}
+
 .control-card {
 	color: var(--color-text);
 	padding: 0.9rem;

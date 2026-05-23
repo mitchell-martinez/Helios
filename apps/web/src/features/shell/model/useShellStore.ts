@@ -1,9 +1,15 @@
 import { create } from 'zustand';
 
+export type ProcessStatus = 'running' | 'minimized' | 'terminated';
+
 export type WindowInstance = {
 	id: string;
+	processId: string;
 	appId: string;
 	title: string;
+	createdAt: number;
+	lastFocusedAt: number;
+	processStatus: ProcessStatus;
 	x: number;
 	y: number;
 	width: number;
@@ -29,6 +35,7 @@ type ShellState = {
 	minimizeWindow: (windowId: string) => void;
 	toggleMaximizeWindow: (windowId: string) => void;
 	restoreWindow: (windowId: string) => void;
+	terminateWindow: (windowId: string) => void;
 };
 
 const MIN_WINDOW_WIDTH = 360;
@@ -36,21 +43,27 @@ const MIN_WINDOW_HEIGHT = 240;
 
 function nextZIndex(windows: WindowInstance[]): number {
 	return Math.max(0, ...windows.map((windowItem) => windowItem.zIndex)) + 1;
-	}
+}
 
 export const useShellStore = create<ShellState>((set, get) => ({
 	windows: [],
 	launchWindow: (appId, title) => {
 		const currentWindows = get().windows;
 		const nextZ = nextZIndex(currentWindows);
+		const now = Date.now();
+		const processId = crypto.randomUUID();
 
 		set((state) => ({
 			windows: [
 				...state.windows,
 				{
 					id: crypto.randomUUID(),
+					processId,
 					appId,
 					title,
+					createdAt: now,
+					lastFocusedAt: now,
+					processStatus: 'running',
 					x: 80 + state.windows.length * 20,
 					y: 70 + state.windows.length * 20,
 					width: 840,
@@ -69,7 +82,8 @@ export const useShellStore = create<ShellState>((set, get) => ({
 		}));
 	},
 	focusWindow: (windowId) => {
-			const nextZ = nextZIndex(get().windows);
+		const nextZ = nextZIndex(get().windows);
+		const now = Date.now();
 		set((state) => ({
 			windows: state.windows.map((windowItem) => {
 				if (windowItem.id !== windowId) {
@@ -79,106 +93,116 @@ export const useShellStore = create<ShellState>((set, get) => ({
 				return {
 					...windowItem,
 					zIndex: nextZ,
+					lastFocusedAt: now,
+					processStatus: 'running',
 				};
 			}),
 		}));
 	},
-		moveWindow: (windowId, x, y) => {
-			set((state) => ({
-				windows: state.windows.map((windowItem) => {
-					if (windowItem.id !== windowId || windowItem.maximized) {
-						return windowItem;
-					}
+	moveWindow: (windowId, x, y) => {
+		set((state) => ({
+			windows: state.windows.map((windowItem) => {
+				if (windowItem.id !== windowId || windowItem.maximized) {
+					return windowItem;
+				}
 
-					return {
-						...windowItem,
-						x,
-						y,
-					};
-				}),
-			}));
-		},
-		resizeWindow: (windowId, width, height) => {
-			set((state) => ({
-				windows: state.windows.map((windowItem) => {
-					if (windowItem.id !== windowId || windowItem.maximized) {
-						return windowItem;
-					}
+				return {
+					...windowItem,
+					x,
+					y,
+				};
+			}),
+		}));
+	},
+	resizeWindow: (windowId, width, height) => {
+		set((state) => ({
+			windows: state.windows.map((windowItem) => {
+				if (windowItem.id !== windowId || windowItem.maximized) {
+					return windowItem;
+				}
 
-					return {
-						...windowItem,
-						width: Math.max(MIN_WINDOW_WIDTH, width),
-						height: Math.max(MIN_WINDOW_HEIGHT, height),
-					};
-				}),
-			}));
-		},
-		minimizeWindow: (windowId) => {
-			set((state) => ({
-				windows: state.windows.map((windowItem) => {
-					if (windowItem.id !== windowId) {
-						return windowItem;
-					}
+				return {
+					...windowItem,
+					width: Math.max(MIN_WINDOW_WIDTH, width),
+					height: Math.max(MIN_WINDOW_HEIGHT, height),
+				};
+			}),
+		}));
+	},
+	minimizeWindow: (windowId) => {
+		set((state) => ({
+			windows: state.windows.map((windowItem) => {
+				if (windowItem.id !== windowId) {
+					return windowItem;
+				}
 
-					return {
-						...windowItem,
-						minimized: true,
-					};
-				}),
-			}));
-		},
-		toggleMaximizeWindow: (windowId) => {
-			set((state) => ({
-				windows: state.windows.map((windowItem) => {
-					if (windowItem.id !== windowId) {
-						return windowItem;
-					}
+				return {
+					...windowItem,
+					minimized: true,
+					processStatus: 'minimized',
+				};
+			}),
+		}));
+	},
+	toggleMaximizeWindow: (windowId) => {
+		set((state) => ({
+			windows: state.windows.map((windowItem) => {
+				if (windowItem.id !== windowId) {
+					return windowItem;
+				}
 
-					if (windowItem.maximized) {
-						if (!windowItem.restoreBounds) {
-							return {
-								...windowItem,
-								maximized: false,
-							};
-						}
-
+				if (windowItem.maximized) {
+					if (!windowItem.restoreBounds) {
 						return {
 							...windowItem,
-							x: windowItem.restoreBounds.x,
-							y: windowItem.restoreBounds.y,
-							width: windowItem.restoreBounds.width,
-							height: windowItem.restoreBounds.height,
 							maximized: false,
-							restoreBounds: null,
 						};
 					}
 
 					return {
 						...windowItem,
-						restoreBounds: {
-							x: windowItem.x,
-							y: windowItem.y,
-							width: windowItem.width,
-							height: windowItem.height,
-						},
-						minimized: false,
-						maximized: true,
+						x: windowItem.restoreBounds.x,
+						y: windowItem.restoreBounds.y,
+						width: windowItem.restoreBounds.width,
+						height: windowItem.restoreBounds.height,
+						maximized: false,
+						restoreBounds: null,
 					};
-				}),
-			}));
-		},
-		restoreWindow: (windowId) => {
-			set((state) => ({
-				windows: state.windows.map((windowItem) => {
-					if (windowItem.id !== windowId) {
-						return windowItem;
-					}
+				}
 
-					return {
-						...windowItem,
-						minimized: false,
-					};
-				}),
-			}));
-		},
+				return {
+					...windowItem,
+					restoreBounds: {
+						x: windowItem.x,
+						y: windowItem.y,
+						width: windowItem.width,
+						height: windowItem.height,
+					},
+					minimized: false,
+					maximized: true,
+					processStatus: 'running',
+				};
+			}),
+		}));
+	},
+	restoreWindow: (windowId) => {
+		set((state) => ({
+			windows: state.windows.map((windowItem) => {
+				if (windowItem.id !== windowId) {
+					return windowItem;
+				}
+
+				return {
+					...windowItem,
+					minimized: false,
+					processStatus: 'running',
+				};
+			}),
+		}));
+	},
+	terminateWindow: (windowId) => {
+		set((state) => ({
+			windows: state.windows.filter((windowItem) => windowItem.id !== windowId),
+		}));
+	},
 }));

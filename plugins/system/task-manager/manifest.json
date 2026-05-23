@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "task-manager",
+  "name": "Task Manager",
+  "version": "0.1.0",
+  "entry": "plugins/system/task-manager",
+  "icon": "chart",
+  "category": "system",
+  "capabilities": [],
+  "ui": {
+    "showInLauncher": true,
+    "showInTaskbar": true,
+    "defaultWindow": {
+      "width": 900,
+      "height": 560,
+      "minWidth": 640,
+      "minHeight": 360
+    }
+  }
+}

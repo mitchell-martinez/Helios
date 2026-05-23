@@ -24,6 +24,7 @@ import { CalendarPanel } from '../../apps/ui/CalendarPanel';
 import { EditorPanel } from '../../apps/ui/EditorPanel';
 import { ImageEditorPanel } from '../../apps/ui/ImageEditorPanel';
 import { NotesPanel } from '../../apps/ui/NotesPanel';
+import { TaskManagerPanel } from '../../apps/ui/TaskManagerPanel';
 import { TerminalPanel } from '../../apps/ui/TerminalPanel';
 import { ControlCenterPanel } from '../../control/ui/ControlCenterPanel';
 import { FilesAppPanel } from '../../files/ui/FilesAppPanel';
@@ -160,6 +161,7 @@ const APP_GLYPHS: Record<string, string> = {
 	calculator: '🧮',
 	'design-system': '🎨',
 	'image-editor': '🖼️',
+	'task-manager': '📊',
 };
 
 const BUILTIN_ICON_GLYPHS: Record<string, string> = {
@@ -171,6 +173,7 @@ const BUILTIN_ICON_GLYPHS: Record<string, string> = {
 	files: '📁',
 	editor: '✏️',
 	'image-editor': '🖼️',
+	'task-manager': '📊',
 	folder: '📁',
 	file: '📄',
 	star: '⭐',
@@ -1350,6 +1353,8 @@ export function DesktopShell({
 								<CalendarPanel />
 							) : windowItem.appId === 'notes' ? (
 								<NotesPanel />
+							) : windowItem.appId === 'task-manager' ? (
+								<TaskManagerPanel />
 							) : windowItem.appId === 'image-editor' ? (
 								<ImageEditorPanel openRequest={imageEditorOpenRequest} />
 							) : (
