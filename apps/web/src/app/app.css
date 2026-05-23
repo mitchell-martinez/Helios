@@ -1573,6 +1573,11 @@ body {
 	background: rgba(255, 255, 255, 0.18);
 }
 
+.taskbar-run-trigger {
+	min-width: 72px;
+	font-weight: 600;
+}
+
 :root[data-theme='dark'] .taskbar-item {
 	border: 1px solid rgba(255, 255, 255, 0.12);
 	background: rgba(255, 255, 255, 0.08);
@@ -1651,6 +1656,102 @@ body {
 	opacity: 0.92;
 	min-width: 4ch;
 	text-align: right;
+}
+
+.run-dialog-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 20030;
+	display: grid;
+	place-items: center;
+	padding: 1rem;
+	background: rgba(3, 6, 10, 0.42);
+	backdrop-filter: blur(8px);
+}
+
+.run-dialog {
+	width: min(96vw, 540px);
+	max-height: min(82vh, 560px);
+	display: grid;
+	grid-template-rows: auto auto auto 1fr;
+	gap: 0.55rem;
+	padding: 0.85rem;
+	border-radius: var(--radius-lg);
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	background: linear-gradient(
+		160deg,
+		rgba(20, 26, 34, 0.96),
+		rgba(10, 14, 19, 0.96)
+	);
+	box-shadow: 0 22px 46px rgba(0, 0, 0, 0.48);
+	color: var(--color-text);
+}
+
+.run-dialog-title,
+.run-dialog-subtitle {
+	margin: 0;
+}
+
+.run-dialog-title {
+	font-size: 1.02rem;
+	font-weight: 600;
+}
+
+.run-dialog-subtitle {
+	font-size: 0.8rem;
+	opacity: 0.82;
+}
+
+.run-dialog-input {
+	width: 100%;
+	padding: 0.55rem 0.65rem;
+	border-radius: var(--radius-sm);
+	border: 1px solid rgba(255, 255, 255, 0.24);
+	background: rgba(255, 255, 255, 0.08);
+	color: var(--color-text);
+	font: inherit;
+}
+
+.run-dialog-results {
+	display: grid;
+	gap: 0.32rem;
+	overflow: auto;
+	padding-right: 0.2rem;
+}
+
+.run-dialog-item {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 0.7rem;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: var(--radius-sm);
+	padding: 0.46rem 0.58rem;
+	background: rgba(255, 255, 255, 0.03);
+	color: var(--color-text);
+	cursor: pointer;
+	text-align: left;
+}
+
+.run-dialog-item:hover,
+.run-dialog-item.is-selected {
+	background: rgba(255, 255, 255, 0.14);
+	border-color: rgba(255, 255, 255, 0.26);
+}
+
+.run-dialog-item small {
+	font-size: 0.72rem;
+	opacity: 0.78;
+}
+
+.run-dialog-empty {
+	margin: 0;
+	padding: 0.6rem;
+	font-size: 0.82rem;
+	opacity: 0.8;
+	border-radius: var(--radius-sm);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	background: rgba(255, 255, 255, 0.03);
 }
 
 .task-manager-panel {

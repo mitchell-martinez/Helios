@@ -177,6 +177,19 @@ const APP_GLYPHS: Record<string, string> = {
 	'task-manager': '📊',
 };
 
+const RUN_APP_ALIASES: Record<string, string[]> = {
+	files: ['explorer', 'file manager'],
+	terminal: ['cmd', 'shell', 'console'],
+	control: ['settings', 'control centre', 'control center'],
+	editor: ['text editor', 'code'],
+	notes: ['memo', 'notepad'],
+	calendar: ['date'],
+	calculator: ['calc'],
+	'task-manager': ['taskmgr', 'processes'],
+};
+
+const RUN_HISTORY_STORAGE_KEY = 'helios.run-history';
+
 const BUILTIN_ICON_GLYPHS: Record<string, string> = {
 	calculator: '🧮',
 	calendar: '📅',
@@ -268,6 +281,19 @@ function clampContextMenuPosition(
 	};
 }
 
+function isTypingTarget(target: EventTarget | null): boolean {
+	if (!(target instanceof HTMLElement)) {
+		return false;
+	}
+
+	const tag = target.tagName.toLowerCase();
+	if (tag === 'input' || tag === 'textarea' || tag === 'select') {
+		return true;
+	}
+
+	return target.isContentEditable;
+}
+
 function canvasBackgroundSizing(mode: DesktopWallpaperMode): Pick<CSSProperties, 'backgroundSize' | 'backgroundPosition' | 'backgroundRepeat'> {
 	switch (mode) {
 		case 'fit':
@@ -331,11 +357,16 @@ export function DesktopShell({
 	const [taskbarOpenCategory, setTaskbarOpenCategory] = useState<DiscoverableApp['category'] | null>(null);
 	const [openGroupMenuAppId, setOpenGroupMenuAppId] = useState<string | null>(null);
 	const [showMoreOpen, setShowMoreOpen] = useState(false);
+	const [runDialogOpen, setRunDialogOpen] = useState(false);
+	const [runDialogQuery, setRunDialogQuery] = useState('');
+	const [runDialogSelection, setRunDialogSelection] = useState(0);
+	const [runHistory, setRunHistory] = useState<string[]>([]);
 	const [clockLabel, setClockLabel] = useState('');
 	const [maxVisibleTaskbarGroups, setMaxVisibleTaskbarGroups] = useState(8);
 	const canvasRef = useRef<HTMLElement | null>(null);
 	const taskbarWindowsRef = useRef<HTMLDivElement | null>(null);
 	const applicationsMenuRef = useRef<HTMLDetailsElement | null>(null);
+	const runDialogInputRef = useRef<HTMLInputElement | null>(null);
 	const dragStateRef = useRef<DragState | null>(null);
 	const groupHoverTimerRef = useRef<number | null>(null);
 	const showMoreHoverTimerRef = useRef<number | null>(null);
@@ -375,6 +406,30 @@ export function DesktopShell({
 			apps: apps.filter((app) => app.category === category),
 		})).filter((group) => group.apps.length > 0);
 	}, [apps]);
+
+	const runDialogMatches = useMemo(() => {
+		const normalized = runDialogQuery.trim().toLowerCase();
+		const launchableApps = apps.filter((app) => app.canLaunch);
+
+		if (!normalized) {
+			const appById = new Map(launchableApps.map((app) => [app.id, app]));
+			const recentApps = runHistory
+				.map((appId) => appById.get(appId))
+				.filter((app): app is DiscoverableApp => Boolean(app));
+			const fallbackApps = launchableApps.filter(
+				(app) => !recentApps.some((recent) => recent.id === app.id),
+			);
+			return [...recentApps, ...fallbackApps].slice(0, 8);
+		}
+
+		return launchableApps
+			.filter((app) => {
+				const aliases = RUN_APP_ALIASES[app.id] ?? [];
+				const haystack = [app.name, app.id, ...aliases].join(' ').toLowerCase();
+				return haystack.includes(normalized);
+			})
+			.slice(0, 8);
+	}, [apps, runDialogQuery, runHistory]);
 
 	const taskbarWindowGroups = useMemo<TaskbarWindowGroup[]>(() => {
 		const groups = new Map<string, TaskbarWindowGroup>();
@@ -652,6 +707,22 @@ export function DesktopShell({
 		};
 
 		const onWindowKeyDown = (event: KeyboardEvent): void => {
+			if (event.altKey && event.key === 'F2') {
+				event.preventDefault();
+				openRunDialog();
+				return;
+			}
+
+			if (runDialogOpen && event.key === 'Escape') {
+				event.preventDefault();
+				closeRunDialog();
+				return;
+			}
+
+			if (runDialogOpen) {
+				return;
+			}
+
 			if (event.key === 'Escape') {
 				setIconContextMenu(null);
 				setDesktopContextMenu(null);
@@ -662,6 +733,46 @@ export function DesktopShell({
 				if (applicationsMenuRef.current) {
 					applicationsMenuRef.current.open = false;
 				}
+				return;
+			}
+
+			if (isTypingTarget(event.target)) {
+				return;
+			}
+
+			if (event.altKey && event.key === 'Tab') {
+				event.preventDefault();
+				cycleWindows(event.shiftKey);
+				return;
+			}
+
+			if (event.ctrlKey && event.key === '`') {
+				event.preventDefault();
+				toggleDesktopVisibility();
+				return;
+			}
+
+			if (event.ctrlKey && event.altKey && event.key === 'ArrowLeft') {
+				event.preventDefault();
+				snapActiveWindow('left');
+				return;
+			}
+
+			if (event.ctrlKey && event.altKey && event.key === 'ArrowRight') {
+				event.preventDefault();
+				snapActiveWindow('right');
+				return;
+			}
+
+			if (event.ctrlKey && event.altKey && event.key === 'ArrowUp') {
+				event.preventDefault();
+				maximizeActiveWindow();
+				return;
+			}
+
+			if (event.ctrlKey && event.altKey && event.key === 'ArrowDown') {
+				event.preventDefault();
+				minimizeActiveWindow();
 			}
 		};
 
@@ -672,7 +783,7 @@ export function DesktopShell({
 			window.removeEventListener('pointerdown', onWindowPointerDown);
 			window.removeEventListener('keydown', onWindowKeyDown);
 		};
-	}, []);
+	}, [runDialogOpen, windows]);
 
 	async function persistIconPosition(
 		icon: RenderedDesktopIcon,
@@ -1364,6 +1475,42 @@ export function DesktopShell({
 		}, 3000);
 	}
 
+	function openRunDialog(): void {
+		setRunDialogOpen(true);
+		setRunDialogQuery('');
+		setRunDialogSelection(0);
+	}
+
+	function closeRunDialog(): void {
+		setRunDialogOpen(false);
+	}
+
+	function recordRunHistory(appId: string): void {
+		setRunHistory((previous) => {
+			const next = [appId, ...previous.filter((item) => item !== appId)].slice(0, 10);
+			try {
+				window.localStorage.setItem(RUN_HISTORY_STORAGE_KEY, JSON.stringify(next));
+			} catch {
+				// Local storage can be unavailable in private contexts.
+			}
+			return next;
+		});
+	}
+
+	async function executeRunSelection(): Promise<void> {
+		const selected =
+			runDialogMatches[runDialogSelection] ??
+			runDialogMatches[0] ??
+			null;
+		if (!selected) {
+			return;
+		}
+
+		recordRunHistory(selected.id);
+		closeRunDialog();
+		await handleLaunch(selected);
+	}
+
 	function restoreAndFocusWindow(windowId: string): void {
 		restoreWindow(windowId);
 		focusWindow(windowId);
@@ -1411,6 +1558,149 @@ export function DesktopShell({
 			}
 		}
 	}
+
+	function getTopWindowId(): string | null {
+		const topWindow = windows
+			.filter((windowItem) => !windowItem.minimized)
+			.sort((left, right) => right.zIndex - left.zIndex)[0];
+		return topWindow?.id ?? null;
+	}
+
+	function snapActiveWindow(direction: 'left' | 'right'): void {
+		if (!canvasRef.current) {
+			return;
+		}
+
+		const topWindowId = getTopWindowId();
+		if (!topWindowId) {
+			return;
+		}
+
+		const activeWindow = windows.find((windowItem) => windowItem.id === topWindowId);
+		if (!activeWindow) {
+			return;
+		}
+
+		if (activeWindow.maximized) {
+			toggleMaximizeWindow(topWindowId);
+		}
+
+		const rect = canvasRef.current.getBoundingClientRect();
+		const snappedWidth = Math.max(360, Math.floor(rect.width / 2));
+		const snappedHeight = Math.max(240, Math.floor(rect.height));
+		const snappedX = direction === 'left' ? 0 : Math.max(0, rect.width - snappedWidth);
+
+		moveWindow(topWindowId, snappedX, 0);
+		resizeWindow(topWindowId, snappedWidth, snappedHeight);
+		restoreAndFocusWindow(topWindowId);
+	}
+
+	function maximizeActiveWindow(): void {
+		const topWindowId = getTopWindowId();
+		if (!topWindowId) {
+			return;
+		}
+
+		const activeWindow = windows.find((windowItem) => windowItem.id === topWindowId);
+		if (!activeWindow) {
+			return;
+		}
+
+		if (!activeWindow.maximized) {
+			toggleMaximizeWindow(topWindowId);
+		}
+		restoreAndFocusWindow(topWindowId);
+	}
+
+	function minimizeActiveWindow(): void {
+		const topWindowId = getTopWindowId();
+		if (!topWindowId) {
+			return;
+		}
+
+		minimizeWindow(topWindowId);
+	}
+
+	function toggleDesktopVisibility(): void {
+		const hasVisibleWindows = windows.some((windowItem) => !windowItem.minimized);
+		if (hasVisibleWindows) {
+			minimizeAllWindows();
+			return;
+		}
+
+		const sorted = [...windows].sort((left, right) => left.zIndex - right.zIndex);
+		for (const windowItem of sorted) {
+			restoreWindow(windowItem.id);
+		}
+		const top = sorted[sorted.length - 1];
+		if (top) {
+			focusWindow(top.id);
+		}
+	}
+
+	function cycleWindows(reverse = false): void {
+		if (windows.length === 0) {
+			return;
+		}
+
+		const ordered = [...windows].sort((left, right) => right.zIndex - left.zIndex);
+		if (ordered.length === 1) {
+			const onlyWindow = ordered[0];
+			if (onlyWindow) {
+				restoreAndFocusWindow(onlyWindow.id);
+			}
+			return;
+		}
+
+		const activeIndex = ordered.findIndex((windowItem) => !windowItem.minimized);
+		const startIndex = activeIndex >= 0 ? activeIndex : 0;
+		const step = reverse ? -1 : 1;
+		const nextIndex = (startIndex + step + ordered.length) % ordered.length;
+		const nextWindow = ordered[nextIndex];
+		if (nextWindow) {
+			restoreAndFocusWindow(nextWindow.id);
+		}
+	}
+
+	useEffect(() => {
+		try {
+			const raw = window.localStorage.getItem(RUN_HISTORY_STORAGE_KEY);
+			if (!raw) {
+				return;
+			}
+
+			const parsed = JSON.parse(raw);
+			if (!Array.isArray(parsed)) {
+				return;
+			}
+
+			const normalized = parsed
+				.filter((value): value is string => typeof value === 'string')
+				.slice(0, 10);
+			setRunHistory(normalized);
+		} catch {
+			// Ignore storage parse/load errors.
+		}
+	}, []);
+
+	useEffect(() => {
+		if (!runDialogOpen) {
+			return;
+		}
+
+		window.requestAnimationFrame(() => {
+			runDialogInputRef.current?.focus();
+			runDialogInputRef.current?.select();
+		});
+	}, [runDialogOpen]);
+
+	useEffect(() => {
+		if (runDialogSelection < runDialogMatches.length) {
+			return;
+		}
+
+		setRunDialogSelection(0);
+	}, [runDialogMatches.length, runDialogSelection]);
 
 	useEffect(() => {
 		return () => {
@@ -1757,8 +2047,102 @@ export function DesktopShell({
 						</WindowFrame>
 					))}
 			</section>
+			{runDialogOpen ? (
+				<div
+					className='run-dialog-backdrop'
+					onClick={() => {
+						closeRunDialog();
+					}}
+				>
+					<div
+						className='run-dialog'
+						onClick={(event) => {
+							event.stopPropagation();
+						}}
+					>
+						<p className='run-dialog-title'>Run</p>
+						<p className='run-dialog-subtitle'>Launch apps quickly. Shortcut: Alt+F2. Recent apps appear first.</p>
+						<form
+							onSubmit={(event) => {
+								event.preventDefault();
+								void executeRunSelection();
+							}}
+						>
+							<input
+								ref={runDialogInputRef}
+								type='text'
+								className='run-dialog-input'
+								placeholder='Type app name (files, terminal, settings, taskmgr...)'
+								value={runDialogQuery}
+								onChange={(event) => {
+									setRunDialogQuery(event.currentTarget.value);
+									setRunDialogSelection(0);
+								}}
+								onKeyDown={(event) => {
+									if (event.key === 'ArrowDown') {
+										event.preventDefault();
+										if (runDialogMatches.length === 0) {
+											return;
+										}
+										setRunDialogSelection(
+											(current) => (current + 1) % runDialogMatches.length,
+										);
+									}
+									if (event.key === 'ArrowUp') {
+										event.preventDefault();
+										if (runDialogMatches.length === 0) {
+											return;
+										}
+										setRunDialogSelection(
+											(current) =>
+												(current - 1 + runDialogMatches.length) % runDialogMatches.length,
+										);
+									}
+									if (event.key === 'Escape') {
+										event.preventDefault();
+										closeRunDialog();
+									}
+								}}
+							/>
+						</form>
+						<div className='run-dialog-results'>
+							{runDialogMatches.length > 0 ? (
+								runDialogMatches.map((app, index) => (
+									<button
+										key={`run-${app.id}`}
+										type='button'
+										className={`run-dialog-item${index === runDialogSelection ? ' is-selected' : ''}`}
+										onMouseEnter={() => {
+											setRunDialogSelection(index);
+										}}
+										onClick={() => {
+											setRunDialogSelection(index);
+											void executeRunSelection();
+										}}
+									>
+										<span>{app.name}</span>
+										<small>{app.id}</small>
+									</button>
+								))
+							) : (
+								<p className='run-dialog-empty'>No launchable app found for this command.</p>
+							)}
+						</div>
+					</div>
+				</div>
+			) : null}
 			<footer className='taskbar'>
 				<div className='taskbar-left'>
+					<button
+						type='button'
+						className='taskbar-item taskbar-run-trigger'
+						onClick={() => {
+							openRunDialog();
+						}}
+						title='Open Run (Alt+F2)'
+					>
+						Run
+					</button>
 					<details
 						ref={applicationsMenuRef}
 						className='applications-menu applications-menu--taskbar'
@@ -1975,7 +2359,7 @@ export function DesktopShell({
 				</div>
 
 				<div className='taskbar-right'>
-					<button type='button' className='taskbar-show-desktop' onClick={minimizeAllWindows} title='Show Desktop'>
+					<button type='button' className='taskbar-show-desktop' onClick={toggleDesktopVisibility} title='Show Desktop (Ctrl+`), Snap with Ctrl+Alt+Arrows'>
 						▭
 					</button>
 					<span className='taskbar-clock'>{clockLabel}</span>
