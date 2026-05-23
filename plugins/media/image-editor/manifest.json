@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "image-editor",
+  "name": "Image Editor",
+  "version": "0.1.0",
+  "entry": "ImageEditorPanel",
+  "category": "media",
+  "capabilities": [
+    "filesystem.read",
+    "filesystem.write"
+  ],
+  "ui": {
+    "showInLauncher": true,
+    "showInTaskbar": true,
+    "defaultWindow": {
+      "width": 980,
+      "height": 680,
+      "minWidth": 620,
+      "minHeight": 420
+    }
+  }
+}

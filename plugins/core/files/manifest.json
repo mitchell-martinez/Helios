@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "files",
+  "name": "Files",
+  "version": "0.1.0",
+  "entry": "plugins/core/files",
+  "icon": "folder",
+  "category": "system",
+  "capabilities": [
+    "filesystem.read",
+    "filesystem.write",
+    "bus.publish",
+    "bus.subscribe"
+  ],
+  "ui": {
+    "showInLauncher": true,
+    "showInTaskbar": true,
+    "defaultWindow": {
+      "width": 980,
+      "height": 640,
+      "minWidth": 640,
+      "minHeight": 420
+    }
+  }
+}

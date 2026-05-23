@@ -1,0 +1,620 @@
+{
+  "users": [
+    {
+      "id": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "username": "owner",
+      "displayName": "Owner",
+      "role": "owner",
+      "passwordHash": "scrypt$8ab9c1fd90ad6977d7906e5966f1e251$6be5168332467043b39d88e9cb5af51f06f16e8451a8dd7e97f3d5a5064625046f05aaa973c0aaa77d55c167213183d8875522d242dda735b3da7b192a10e95f",
+      "createdAt": "2026-05-10T10:05:18.722Z"
+    },
+    {
+      "id": "3ebf8ee5-f3f7-4ecf-9d3f-4da64a2e4650",
+      "username": "admin",
+      "displayName": "Admin",
+      "role": "admin",
+      "passwordHash": "scrypt$fcecee4fde5198951be7b73be0cebbfa$200d4ce0ace4c32d91f972022a0ac3625c04f00f38391ee4f1262af908851c25ed759e5c73c93f62d34cc0c22e7a4193515d86d9dcd548f834e7a37c33d6da6e",
+      "createdAt": "2026-05-10T10:05:18.722Z"
+    },
+    {
+      "id": "97557854-7c91-49ba-ad85-abadafe4ae2e",
+      "username": "member",
+      "displayName": "Member",
+      "role": "member",
+      "passwordHash": "scrypt$438a973accf7d77ba7fb212107fe7c4e$0de62890db06293bfbe696f799bf19adab470c7c124427e6897fb336378749e19b296ab84732fd4cff3ee5b7e953b5fd94a69a043e3cb12bf07c95636682cc9f",
+      "createdAt": "2026-05-10T10:05:18.722Z"
+    },
+    {
+      "id": "19d02f89-492c-4a99-b402-fc55b1aad5ef",
+      "username": "viewer",
+      "displayName": "Viewer",
+      "role": "viewer",
+      "passwordHash": "scrypt$03060a195b7b2dd8930db684eb1d8973$0fd5dd3b45d9a471e81429b2802d166315b60e8513e3d251c4961b10c368d3a66f56df4e91903e93befa9dcf7d271833eaac6b1eeefb30e30c43e2d68a65e441",
+      "createdAt": "2026-05-10T10:05:18.722Z"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "f0a9d626-8d4c-444f-867d-05b4531777a0",
+      "userId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "createdAt": "2026-05-17T12:25:03.279Z",
+      "lastSeenAt": "2026-05-17T13:14:34.876Z",
+      "expiresAt": "2026-05-17T20:25:03.279Z"
+    }
+  ],
+  "theme": {
+    "tokens": {
+      "schemaVersion": "1.0.0",
+      "themeId": "onyx-light",
+      "colors": {
+        "surface": {
+          "base": "#f7f8fa",
+          "muted": "#eceff3",
+          "subtle": "#dde3ea",
+          "contrast": "#121417"
+        },
+        "text": {
+          "base": "#121417",
+          "muted": "#2e3743",
+          "subtle": "#5f6b7a",
+          "contrast": "#ffffff"
+        },
+        "accent": {
+          "base": "#ffffff",
+          "muted": "#f2f2f2",
+          "subtle": "#e4e4e4",
+          "contrast": "#111111"
+        },
+        "danger": {
+          "base": "#c0392b",
+          "muted": "#d35445",
+          "subtle": "#eb8f84",
+          "contrast": "#ffffff"
+        },
+        "success": {
+          "base": "#2e7d32",
+          "muted": "#3d9741",
+          "subtle": "#88cb8b",
+          "contrast": "#ffffff"
+        },
+        "warning": {
+          "base": "#f39c12",
+          "muted": "#f5a623",
+          "subtle": "#f8d7a1",
+          "contrast": "#ffffff"
+        },
+        "info": {
+          "base": "#8a939d",
+          "muted": "#aab2ba",
+          "subtle": "#d2d7dd",
+          "contrast": "#ffffff"
+        },
+        "disabled": {
+          "base": "#647181",
+          "muted": "#7c8896",
+          "subtle": "#9aa5b1",
+          "contrast": "#d7dee6"
+        },
+        "focus": {
+          "base": "#111111",
+          "ring": "rgba(0, 0, 0, 0.22)"
+        }
+      },
+      "typography": {
+        "fontFamilySans": "'IBM Plex Sans', 'Segoe UI', sans-serif",
+        "fontFamilyMono": "'IBM Plex Mono', 'Consolas', monospace",
+        "scaleBase": 16,
+        "fontWeightLight": 300,
+        "fontWeightRegular": 400,
+        "fontWeightMedium": 500,
+        "fontWeightSemibold": 600,
+        "fontWeightBold": 700,
+        "lineHeightTight": 1.25,
+        "lineHeightNormal": 1.5,
+        "lineHeightLoose": 1.75,
+        "letterSpacingTight": "-0.04em",
+        "letterSpacingNormal": "0em",
+        "letterSpacingWide": "0.04em"
+      },
+      "spacing": {
+        "unit": 8,
+        "xs": "0.25rem",
+        "sm": "0.5rem",
+        "md": "0.75rem",
+        "lg": "1rem",
+        "xl": "1.5rem",
+        "xxl": "2rem",
+        "xxxl": "3rem",
+        "radiusXs": "2px",
+        "radiusSm": "4px",
+        "radiusMd": "8px",
+        "radiusLg": "12px",
+        "radiusXl": "16px",
+        "radiusFull": "9999px"
+      },
+      "shadow": {
+        "none": "none",
+        "xs": "0 1px 2px rgba(10, 20, 35, 0.05)",
+        "sm": "0 1px 3px rgba(10, 20, 35, 0.1)",
+        "md": "0 4px 6px rgba(10, 20, 35, 0.1)",
+        "lg": "0 10px 15px rgba(10, 20, 35, 0.15)",
+        "xl": "0 20px 25px rgba(10, 20, 35, 0.15)",
+        "inner": "inset 0 2px 4px rgba(0, 0, 0, 0.05)",
+        "focus": "0 0 0 3px rgba(0, 0, 0, 0.16)"
+      },
+      "border": {
+        "widthThin": "1px",
+        "widthRegular": "2px",
+        "widthThick": "3px",
+        "colorDefault": "#d8dde5",
+        "colorMuted": "#e7ebf0",
+        "colorFocus": "#111111"
+      },
+      "motion": {
+        "durationFast": "120ms",
+        "durationNormal": "220ms",
+        "durationSlow": "360ms",
+        "durationVSlow": "500ms",
+        "easingStandard": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "easingIn": "cubic-bezier(0.4, 0, 1, 1)",
+        "easingOut": "cubic-bezier(0, 0, 0.2, 1)",
+        "easingInOut": "cubic-bezier(0.4, 0, 0.2, 1)"
+      },
+      "appExtensions": {}
+    },
+    "updatedAt": "2026-05-17T12:31:39.452Z",
+    "updatedBy": "e0c0ae79-11f3-4885-be07-b12658d9b837"
+  },
+  "appCenterStates": [],
+  "auditLogs": [
+    {
+      "id": "6f500671-747f-4fef-aca3-f1f8abcde3a2",
+      "createdAt": "2026-05-10T10:05:18.934Z",
+      "requestId": "req-6",
+      "action": "auth.login",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "username": "owner"
+      }
+    },
+    {
+      "id": "4894014c-d2ee-4d4b-a6b7-f62c940fe40a",
+      "createdAt": "2026-05-10T10:05:38.348Z",
+      "requestId": "req-o",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "themeId": "onyx-dark"
+      }
+    },
+    {
+      "id": "f5b0f453-931a-46fa-93d9-0ae04e7ef792",
+      "createdAt": "2026-05-10T10:05:39.516Z",
+      "requestId": "req-p",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "themeId": "onyx-light"
+      }
+    },
+    {
+      "id": "e6d5ce72-0454-426b-83a3-12e533eac163",
+      "createdAt": "2026-05-10T10:47:30.783Z",
+      "requestId": "req-2b",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "themeId": "onyx-dark"
+      }
+    },
+    {
+      "id": "f1589364-841d-4a4b-9c63-8ab23dbec046",
+      "createdAt": "2026-05-10T10:47:32.149Z",
+      "requestId": "req-2c",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "themeId": "onyx-light"
+      }
+    },
+    {
+      "id": "2b1f06a7-3427-4854-8f0d-4cba9efb0f1f",
+      "createdAt": "2026-05-10T10:47:33.139Z",
+      "requestId": "req-2d",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "themeId": "onyx-dark"
+      }
+    },
+    {
+      "id": "1e5b9ced-a8bf-4500-a015-13878c884951",
+      "createdAt": "2026-05-10T10:47:33.822Z",
+      "requestId": "req-2e",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "themeId": "onyx-light"
+      }
+    },
+    {
+      "id": "c8c4b3ee-3cff-4478-8bb1-69b77132021d",
+      "createdAt": "2026-05-10T10:47:34.606Z",
+      "requestId": "req-2f",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "themeId": "onyx-dark"
+      }
+    },
+    {
+      "id": "c2898afa-7199-498d-afbe-c8e4cfcf9fe2",
+      "createdAt": "2026-05-10T10:47:35.400Z",
+      "requestId": "req-2g",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "themeId": "onyx-light"
+      }
+    },
+    {
+      "id": "7ad51992-5d8b-4f7f-88f1-fcc446f6552c",
+      "createdAt": "2026-05-10T10:51:56.844Z",
+      "requestId": "req-34",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "themeId": "onyx-dark"
+      }
+    },
+    {
+      "id": "a014b102-f3e1-4b44-a969-982f6a06fe70",
+      "createdAt": "2026-05-10T11:00:25.285Z",
+      "requestId": "req-j",
+      "action": "auth.login",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "username": "owner"
+      }
+    },
+    {
+      "id": "3d4dee71-2f17-485c-9652-1bdab4b85268",
+      "createdAt": "2026-05-10T11:03:22.046Z",
+      "requestId": "req-1d",
+      "action": "auth.login",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "username": "owner"
+      }
+    },
+    {
+      "id": "c5b364e1-b036-43f6-9f93-b8174c32b976",
+      "createdAt": "2026-05-10T11:06:03.734Z",
+      "requestId": "req-r",
+      "action": "auth.login",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "username": "owner"
+      }
+    },
+    {
+      "id": "4ab18a25-c0dd-45b6-864c-8895e52498c4",
+      "createdAt": "2026-05-10T12:15:11.407Z",
+      "requestId": "req-19",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "themeId": "onyx-light"
+      }
+    },
+    {
+      "id": "8d78dc51-e180-4eb3-9c6c-77004b4b8142",
+      "createdAt": "2026-05-10T12:15:11.958Z",
+      "requestId": "req-1a",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "themeId": "onyx-dark"
+      }
+    },
+    {
+      "id": "d1d79649-7d7a-4e77-84ac-a8559d185ebd",
+      "createdAt": "2026-05-10T12:15:13.214Z",
+      "requestId": "req-1b",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "themeId": "onyx-light"
+      }
+    },
+    {
+      "id": "6c1a5b98-f725-49d5-8513-6ad5790010f3",
+      "createdAt": "2026-05-10T12:15:50.177Z",
+      "requestId": "req-1d",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "themeId": "onyx-dark"
+      }
+    },
+    {
+      "id": "586769e5-8650-452b-ad0b-d6faeed91720",
+      "createdAt": "2026-05-10T12:17:56.032Z",
+      "requestId": "req-w",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "themeId": "onyx-dark"
+      }
+    },
+    {
+      "id": "f64091e0-d4e8-48a0-a201-a9b1cf175ca1",
+      "createdAt": "2026-05-10T12:18:00.362Z",
+      "requestId": "req-y",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "themeId": "onyx-light"
+      }
+    },
+    {
+      "id": "b9a2cb43-8c51-4251-a567-037c7ec6a828",
+      "createdAt": "2026-05-10T12:22:22.000Z",
+      "requestId": "req-10",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "themeId": "onyx-dark"
+      }
+    },
+    {
+      "id": "273071d6-07c5-4a14-a89a-aa1cf1717257",
+      "createdAt": "2026-05-10T12:22:22.550Z",
+      "requestId": "req-11",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "themeId": "onyx-light"
+      }
+    },
+    {
+      "id": "e1613e43-427f-4808-8322-11eded10c8cb",
+      "createdAt": "2026-05-10T12:22:23.943Z",
+      "requestId": "req-12",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "themeId": "onyx-dark"
+      }
+    },
+    {
+      "id": "0937dcf4-42ea-4ca6-89ec-8f1173ac56a8",
+      "createdAt": "2026-05-17T12:25:03.282Z",
+      "requestId": "req-a",
+      "action": "auth.login",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "username": "owner"
+      }
+    },
+    {
+      "id": "2c5d5b7f-0440-424e-b136-82bb221701f8",
+      "createdAt": "2026-05-17T12:25:12.209Z",
+      "requestId": "req-2",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "themeId": "onyx-light"
+      }
+    },
+    {
+      "id": "4b4a4a99-0461-4ce3-8671-33486ae0342c",
+      "createdAt": "2026-05-17T12:25:16.116Z",
+      "requestId": "req-3",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "themeId": "onyx-dark"
+      }
+    },
+    {
+      "id": "642f1d8b-1adb-4f57-9296-de324b7fbd36",
+      "createdAt": "2026-05-17T12:27:04.952Z",
+      "requestId": "req-o",
+      "action": "terminal.session.create",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "sessionId": "533c9370-2152-4849-98af-642705ea45ac"
+      }
+    },
+    {
+      "id": "5299cc45-bef7-4803-85fc-7e07ac6825fb",
+      "createdAt": "2026-05-17T12:27:04.961Z",
+      "requestId": "req-p",
+      "action": "terminal.session.create",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "sessionId": "2205fc5e-95dc-4217-b0d8-e0684dbbaa18"
+      }
+    },
+    {
+      "id": "6d8c214c-7324-426f-bff6-8c961cd7b9dc",
+      "createdAt": "2026-05-17T12:27:10.096Z",
+      "requestId": "req-12",
+      "action": "terminal.command.execute",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "sessionId": "2205fc5e-95dc-4217-b0d8-e0684dbbaa18",
+        "command": "ls",
+        "exitCode": 0,
+        "executedCommands": [
+          "ls"
+        ]
+      }
+    },
+    {
+      "id": "2ae57f6f-2290-4a1f-a400-a2185e30cea5",
+      "createdAt": "2026-05-17T12:27:11.534Z",
+      "requestId": "req-17",
+      "action": "terminal.command.execute",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "sessionId": "2205fc5e-95dc-4217-b0d8-e0684dbbaa18",
+        "command": "help",
+        "exitCode": 0,
+        "executedCommands": [
+          "help"
+        ]
+      }
+    },
+    {
+      "id": "5c3ff8cd-f2d2-4d08-b166-42323a2e0091",
+      "createdAt": "2026-05-17T12:27:15.119Z",
+      "requestId": "req-1g",
+      "action": "terminal.command.execute",
+      "status": "failure",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "sessionId": "2205fc5e-95dc-4217-b0d8-e0684dbbaa18",
+        "command": "grep",
+        "exitCode": 1,
+        "executedCommands": [
+          "grep"
+        ]
+      }
+    },
+    {
+      "id": "5696c8a6-1128-4405-924c-6284478c6810",
+      "createdAt": "2026-05-17T12:27:16.317Z",
+      "requestId": "req-1l",
+      "action": "terminal.command.execute",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "sessionId": "2205fc5e-95dc-4217-b0d8-e0684dbbaa18",
+        "command": "cat",
+        "exitCode": 0,
+        "executedCommands": [
+          "cat"
+        ]
+      }
+    },
+    {
+      "id": "dc7d0975-e8d1-45de-84d8-b60d92ab6b11",
+      "createdAt": "2026-05-17T12:28:41.179Z",
+      "requestId": "req-2p",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "themeId": "onyx-dark"
+      }
+    },
+    {
+      "id": "9e53c397-08fd-48c5-8fee-b252f530ebb7",
+      "createdAt": "2026-05-17T12:28:42.053Z",
+      "requestId": "req-2q",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "themeId": "onyx-light"
+      }
+    },
+    {
+      "id": "0bc012c5-63d2-483c-b2c1-797d7d392b09",
+      "createdAt": "2026-05-17T12:28:43.472Z",
+      "requestId": "req-2r",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "themeId": "onyx-dark"
+      }
+    },
+    {
+      "id": "53731d1c-55dd-4135-a653-f6aeb19fb885",
+      "createdAt": "2026-05-17T12:28:45.783Z",
+      "requestId": "req-2s",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "themeId": "onyx-light"
+      }
+    },
+    {
+      "id": "1bbab3bb-69a1-422a-b634-59db045e378e",
+      "createdAt": "2026-05-17T12:28:47.262Z",
+      "requestId": "req-2u",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "themeId": "onyx-dark"
+      }
+    },
+    {
+      "id": "33f07347-c389-4cb2-8a5b-2b74afafed7a",
+      "createdAt": "2026-05-17T12:31:37.706Z",
+      "requestId": "req-3d",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "themeId": "onyx-light"
+      }
+    },
+    {
+      "id": "79f4cc10-e2cb-408e-bed8-4117f1857932",
+      "createdAt": "2026-05-17T12:31:38.643Z",
+      "requestId": "req-3e",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "themeId": "onyx-dark"
+      }
+    },
+    {
+      "id": "86e5bb86-6762-4474-8c2e-fb401a7af3bd",
+      "createdAt": "2026-05-17T12:31:39.462Z",
+      "requestId": "req-3f",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "themeId": "onyx-light"
+      }
+    }
+  ]
+}

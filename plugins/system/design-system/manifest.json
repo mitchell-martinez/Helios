@@ -1,0 +1,18 @@
+{
+	"schemaVersion": "1.0.0",
+	"id": "design-system",
+	"name": "Design System",
+	"version": "1.0.0",
+	"description": "Interactive guide to helios's modern design system, components, and accessibility guidelines",
+	"entry": "DesignSystemPanel",
+	"category": "system",
+	"capabilities": ["theme.read"],
+	"ui": {
+		"defaultWindow": {
+			"width": 1200,
+			"height": 700,
+			"x": 100,
+			"y": 100
+		}
+	}
+}

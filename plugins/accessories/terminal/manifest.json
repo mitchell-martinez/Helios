@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "terminal",
+  "name": "Terminal",
+  "version": "0.1.0",
+  "entry": "TerminalPanel",
+  "category": "utility",
+  "capabilities": ["terminal.read", "terminal.write", "terminal.exec"],
+  "ui": {
+    "showInLauncher": true,
+    "showInTaskbar": true,
+    "defaultWindow": {
+      "width": 800,
+      "height": 500,
+      "minWidth": 400,
+      "minHeight": 250
+    }
+  }
+}

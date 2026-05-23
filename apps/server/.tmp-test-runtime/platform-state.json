@@ -1,0 +1,139 @@
+{
+  "users": [
+    {
+      "id": "bc10d7ae-eb63-4f82-aeb3-f313d844000c",
+      "username": "owner",
+      "displayName": "Owner",
+      "role": "owner",
+      "passwordHash": "scrypt$e88b4eaaf0a2e5eeecd7b0591197931e$a205a73d20cb0ba31c49f3e582a5e3f9b61048dd225f6193d049c65a0b7b05ae5ec1a8603ff113b7cdf660af1876999ca367c32dd2adbac0f5d400dd01d055e3",
+      "createdAt": "2026-05-17T12:57:08.622Z"
+    },
+    {
+      "id": "a2ea9e87-39f2-422c-ab83-45b00bf02a68",
+      "username": "admin",
+      "displayName": "Admin",
+      "role": "admin",
+      "passwordHash": "scrypt$9ca4222925f6d021cb42356974636a81$a8408dba28af075f5f8677ba63e0778795396a6abd074147eee495a0b41318e6475a8fe6f64f262fac42c97e395fd8a65c8cf76e112cfb2cf592ddc78e549573",
+      "createdAt": "2026-05-17T12:57:08.622Z"
+    },
+    {
+      "id": "b78fd94e-3707-4029-abdc-55fb21b2bd8a",
+      "username": "member",
+      "displayName": "Member",
+      "role": "member",
+      "passwordHash": "scrypt$7823fec33ac7027d1e0b83fb968909dc$087de6ba914f9cebc36f0f9865a1b9f6c5c565729865c2672c245e40a060585d0be842d7a63d0ef5f5d4082588fb426027cf2770df6438979cb738e9ee7ddbe8",
+      "createdAt": "2026-05-17T12:57:08.622Z"
+    },
+    {
+      "id": "0f8ac65b-2e6e-4f08-babb-77d5546a3226",
+      "username": "viewer",
+      "displayName": "Viewer",
+      "role": "viewer",
+      "passwordHash": "scrypt$ad58d8c975f24b941e0aad7a57bd5826$c89496f94e5fad309479c8722320654f3cede354375569fa50672c0218ffe68d1b758f6004995ccf29bedadff91c065692dcb11a06d73e0133279bf362b8e407",
+      "createdAt": "2026-05-17T12:57:08.622Z"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "9363a629-50cc-405e-948e-75a2724e373a",
+      "userId": "bc10d7ae-eb63-4f82-aeb3-f313d844000c",
+      "createdAt": "2026-05-17T12:57:08.828Z",
+      "lastSeenAt": "2026-05-17T12:57:08.904Z",
+      "expiresAt": "2026-05-17T13:57:08.828Z"
+    }
+  ],
+  "theme": {
+    "tokens": {
+      "schemaVersion": "1.0.0",
+      "themeId": "onyx-light",
+      "colors": {
+        "surface": {
+          "base": "#f7f8fa",
+          "muted": "#eceff3",
+          "subtle": "#dde3ea",
+          "contrast": "#121417"
+        },
+        "text": {
+          "base": "#121417",
+          "muted": "#2e3743",
+          "subtle": "#5f6b7a",
+          "contrast": "#ffffff"
+        },
+        "accent": {
+          "base": "#ffffff",
+          "muted": "#f2f2f2",
+          "subtle": "#e4e4e4",
+          "contrast": "#111111"
+        },
+        "danger": {
+          "base": "#c0392b",
+          "muted": "#d35445",
+          "subtle": "#eb8f84",
+          "contrast": "#ffffff"
+        },
+        "success": {
+          "base": "#2e7d32",
+          "muted": "#3d9741",
+          "subtle": "#88cb8b",
+          "contrast": "#ffffff"
+        }
+      },
+      "typography": {
+        "fontFamilySans": "'IBM Plex Sans', 'Segoe UI', sans-serif",
+        "fontFamilyMono": "'IBM Plex Mono', 'Consolas', monospace",
+        "scaleBase": 16
+      },
+      "spacing": {
+        "unit": 8,
+        "radiusSm": "4px",
+        "radiusMd": "8px",
+        "radiusLg": "14px"
+      },
+      "motion": {
+        "durationFast": "120ms",
+        "durationNormal": "220ms",
+        "durationSlow": "360ms",
+        "easingStandard": "cubic-bezier(0.2, 0.8, 0.2, 1)"
+      },
+      "appExtensions": {}
+    },
+    "updatedAt": "2026-05-17T12:57:08.622Z",
+    "updatedBy": null
+  },
+  "appCenterStates": [],
+  "auditLogs": [
+    {
+      "id": "96b73210-5f5b-46fb-bb9e-3fd7b2f6e2c6",
+      "createdAt": "2026-05-17T12:57:08.836Z",
+      "action": "auth.login",
+      "status": "success",
+      "actorUserId": "bc10d7ae-eb63-4f82-aeb3-f313d844000c",
+      "requestId": "req-1",
+      "metadata": {
+        "username": "owner"
+      }
+    },
+    {
+      "id": "1a37d16d-25e8-4ff7-8419-e7dc767330dd",
+      "createdAt": "2026-05-17T12:57:08.871Z",
+      "action": "app-center.uninstall",
+      "status": "success",
+      "actorUserId": "bc10d7ae-eb63-4f82-aeb3-f313d844000c",
+      "requestId": "req-3",
+      "metadata": {
+        "appId": "calculator"
+      }
+    },
+    {
+      "id": "f9a31807-69a3-49e1-ba56-a814d704b958",
+      "createdAt": "2026-05-17T12:57:08.899Z",
+      "action": "app-center.install",
+      "status": "success",
+      "actorUserId": "bc10d7ae-eb63-4f82-aeb3-f313d844000c",
+      "requestId": "req-6",
+      "metadata": {
+        "appId": "calculator"
+      }
+    }
+  ]
+}

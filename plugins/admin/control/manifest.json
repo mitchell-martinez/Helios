@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "control",
+  "name": "Control Center",
+  "version": "0.1.0",
+  "entry": "plugins/admin/control",
+  "icon": "shield",
+  "category": "admin",
+  "capabilities": [
+    "admin.users",
+    "admin.groups",
+    "theme.write",
+    "bus.publish"
+  ],
+  "ui": {
+    "showInLauncher": true,
+    "showInTaskbar": true,
+    "defaultWindow": {
+      "width": 900,
+      "height": 600,
+      "minWidth": 600,
+      "minHeight": 380
+    }
+  }
+}
