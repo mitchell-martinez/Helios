@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useAppNotifications } from '../../shell/model/useAppNotifications';
 import { useShellStore } from '../../shell/model/useShellStore';
 
 type ProcessSummary = {
@@ -18,6 +19,11 @@ function estimateMemoryMb(appId: string): number {
 }
 
 export function TaskManagerPanel(): JSX.Element {
+	const { notify } = useAppNotifications({
+		appId: 'task-manager',
+		appName: 'Task Manager',
+	});
+
 	const windows = useShellStore((state) => state.windows);
 	const focusWindow = useShellStore((state) => state.focusWindow);
 	const restoreWindow = useShellStore((state) => state.restoreWindow);
@@ -108,6 +114,7 @@ export function TaskManagerPanel(): JSX.Element {
 												type='button'
 												className='task-manager-end-task'
 												onClick={() => {
+													notify(`Ended ${process.title}`);
 													terminateWindow(process.id);
 												}}
 											>

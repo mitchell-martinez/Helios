@@ -33,6 +33,9 @@ type PathOperationResponse = {
 type FilesAppPanelProps = {
 	onOpenInEditor?: (path: string) => void;
 	onOpenInImageEditor?: (path: string) => void;
+	onOpenWithDefault?: (path: string) => void;
+	onOpenWithApp?: (path: string, appId: string) => void;
+	openWithApps?: Array<{ id: string; name: string }>;
 };
 
 type EntryKind = VfsEntry['kind'];
@@ -144,7 +147,13 @@ function formatModified(value: string): string {
 	return parsed.toLocaleString();
 }
 
-export function FilesAppPanel({ onOpenInEditor, onOpenInImageEditor }: FilesAppPanelProps): JSX.Element {
+export function FilesAppPanel({
+	onOpenInEditor,
+	onOpenInImageEditor,
+	onOpenWithDefault,
+	onOpenWithApp,
+	openWithApps = [],
+}: FilesAppPanelProps): JSX.Element {
 	const panelRef = useRef<HTMLDivElement | null>(null);
 	const [currentPath, setCurrentPath] = useState<string>('/');
 	const [pathInput, setPathInput] = useState<string>('/');
@@ -158,6 +167,7 @@ export function FilesAppPanel({ onOpenInEditor, onOpenInImageEditor }: FilesAppP
 	const [loading, setLoading] = useState<boolean>(false);
 	const [sortKey, setSortKey] = useState<SortKey>('name');
 	const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
+	const [openWithAppId, setOpenWithAppId] = useState<string>('');
 
 	const selectedEntry = useMemo(
 		() => entries.find((entry) => entry.path === selectedPath) ?? null,
@@ -189,6 +199,20 @@ export function FilesAppPanel({ onOpenInEditor, onOpenInImageEditor }: FilesAppP
 	}, [entries, sortDirection, sortKey]);
 
 	const selectedFileIsImage = selectedFilePath ? isImagePath(selectedFilePath) : false;
+
+	useEffect(() => {
+		if (openWithApps.length === 0) {
+			setOpenWithAppId('');
+			return;
+		}
+
+		setOpenWithAppId((current) => {
+			if (current && openWithApps.some((app) => app.id === current)) {
+				return current;
+			}
+			return openWithApps[0]?.id ?? '';
+		});
+	}, [openWithApps]);
 
 	async function loadDirectory(path: string): Promise<void> {
 		setLoading(true);
@@ -655,6 +679,17 @@ export function FilesAppPanel({ onOpenInEditor, onOpenInImageEditor }: FilesAppP
 		setStatus(`Requested open in image editor: ${path}`);
 	}
 
+	function handleOpenWithDefault(path: string): void {
+		onOpenWithDefault?.(path);
+		setStatus(`Opened with default app: ${path}`);
+	}
+
+	function handleOpenWithApp(path: string, appId: string): void {
+		onOpenWithApp?.(path, appId);
+		const appName = openWithApps.find((app) => app.id === appId)?.name ?? appId;
+		setStatus(`Opened with ${appName}: ${path}`);
+	}
+
 	return (
 		<div className='files-panel' ref={panelRef}>
 			<div className='files-explorer-header'>
@@ -813,6 +848,10 @@ export function FilesAppPanel({ onOpenInEditor, onOpenInImageEditor }: FilesAppP
 													void loadDirectory(entry.path);
 													return;
 												}
+												if (onOpenWithDefault) {
+													handleOpenWithDefault(entry.path);
+													return;
+												}
 												void openEntryFile(entry.path);
 											}}
 										>
@@ -843,6 +882,39 @@ export function FilesAppPanel({ onOpenInEditor, onOpenInImageEditor }: FilesAppP
 						<button type='button' onClick={() => handleOpenInEditor(selectedEntry.path)}>
 							Open In Editor App
 						</button>
+					)}
+					{selectedEntry?.kind === 'file' && onOpenWithDefault && (
+						<button type='button' onClick={() => handleOpenWithDefault(selectedEntry.path)}>
+							Open Default App
+						</button>
+					)}
+					{selectedEntry?.kind === 'file' && onOpenWithApp && openWithApps.length > 0 && (
+						<div className='files-open-with-row'>
+							<select
+								value={openWithAppId}
+								onChange={(event) => {
+									setOpenWithAppId(event.currentTarget.value);
+								}}
+							>
+								{openWithApps.map((app) => (
+									<option key={`open-with-${app.id}`} value={app.id}>
+										{app.name}
+									</option>
+								))}
+							</select>
+							<button
+								type='button'
+								disabled={!openWithAppId}
+								onClick={() => {
+									if (!selectedEntry || selectedEntry.kind !== 'file' || !openWithAppId) {
+										return;
+									}
+									handleOpenWithApp(selectedEntry.path, openWithAppId);
+								}}
+							>
+								Open With
+							</button>
+						</div>
 					)}
 					{selectedFilePath && selectedFileIsImage && imagePreviewDataUrl ? (
 						<div className='files-image-preview'>

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "clipboard-manager",
+  "name": "Clipboard Manager",
+  "version": "0.1.0",
+  "entry": "plugins/system/clipboard-manager",
+  "icon": "clipboard",
+  "category": "system",
+  "capabilities": [],
+  "ui": {
+    "showInLauncher": true,
+    "showInTaskbar": true,
+    "defaultWindow": {
+      "width": 860,
+      "height": 560,
+      "minWidth": 560,
+      "minHeight": 360
+    }
+  }
+}

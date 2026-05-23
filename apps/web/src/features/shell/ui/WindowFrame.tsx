@@ -1,4 +1,5 @@
 import {
+	CSSProperties,
 	type PointerEvent as ReactPointerEvent,
 	PropsWithChildren,
 	useRef,
@@ -7,6 +8,11 @@ import { WindowInstance } from '../model/useShellStore';
 
 type WindowFrameProps = PropsWithChildren<{
 	windowItem: WindowInstance;
+	isMinimizing?: boolean;
+	isClosing?: boolean;
+	isRestoring?: boolean;
+	minimizePullX?: number;
+	minimizePullY?: number;
 	onFocus: (windowId: string) => void;
 	onClose: (windowId: string) => void;
 	onMinimize: (windowId: string) => void;
@@ -21,6 +27,11 @@ const MAX_MOVE_OFFSET = 99999;
 
 export function WindowFrame({
 	windowItem,
+	isMinimizing = false,
+	isClosing = false,
+	isRestoring = false,
+	minimizePullX = 0,
+	minimizePullY = 220,
 	onFocus,
 	onClose,
 	onMinimize,
@@ -112,14 +123,16 @@ export function WindowFrame({
 
 	return (
 		<article
-			className={`app-window${windowItem.maximized ? ' is-maximized' : ''}`}
+			className={`app-window${windowItem.maximized ? ' is-maximized' : ''}${isMinimizing ? ' is-minimizing' : ''}${isClosing ? ' is-closing' : ''}${isRestoring ? ' is-restoring' : ''}`}
 			style={{
 				left: windowItem.maximized ? 0 : windowItem.x,
 				top: windowItem.maximized ? 0 : windowItem.y,
 				width: windowItem.maximized ? '100%' : windowItem.width,
 				height: windowItem.maximized ? '100%' : windowItem.height,
 				zIndex: windowItem.zIndex,
-			}}
+				'--minimize-pull-x': `${minimizePullX}px`,
+				'--minimize-pull-y': `${minimizePullY}px`,
+			} as CSSProperties}
 			onMouseDown={() => onFocus(windowItem.id)}
 		>
 			<header className='app-window-header'>

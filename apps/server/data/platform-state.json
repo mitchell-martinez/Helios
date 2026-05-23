@@ -38,7 +38,7 @@
       "id": "dadfccb9-513b-4624-9d2d-31d83d5455aa",
       "userId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
       "createdAt": "2026-05-23T04:27:28.997Z",
-      "lastSeenAt": "2026-05-23T04:44:12.311Z",
+      "lastSeenAt": "2026-05-23T05:04:18.350Z",
       "expiresAt": "2026-05-23T12:27:28.997Z"
     }
   ],
@@ -177,8 +177,8 @@
             "kind": "app",
             "label": "Calculator",
             "position": {
-              "x": 576,
-              "y": 216
+              "x": 12,
+              "y": 12
             },
             "appId": "calculator"
           },
@@ -201,32 +201,9 @@
         },
         "startupAppIds": [],
         "workspaceSession": {
-          "windows": [
-            {
-              "appId": "calendar",
-              "title": "Calendar",
-              "x": 0,
-              "y": 0,
-              "width": 859,
-              "height": 1154,
-              "minimized": true,
-              "maximized": true,
-              "zIndex": 1
-            },
-            {
-              "appId": "calendar",
-              "title": "Calendar",
-              "x": 0,
-              "y": 0,
-              "width": 859,
-              "height": 1154,
-              "minimized": false,
-              "maximized": false,
-              "zIndex": 2
-            }
-          ]
+          "windows": []
         },
-        "updatedAt": "2026-05-23T04:42:21.312Z"
+        "updatedAt": "2026-05-23T05:04:18.352Z"
       }
     }
   ],
@@ -3163,6 +3140,1131 @@
         "hasWallpaper": true,
         "startupAppCount": 0,
         "workspaceWindowCount": 2
+      }
+    },
+    {
+      "id": "29c8760d-4e13-43fe-ba8b-574e261555ab",
+      "createdAt": "2026-05-23T04:46:03.261Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-kz",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "f1a07575-ee77-47b9-affc-c5833b42c2c4",
+      "createdAt": "2026-05-23T04:46:46.757Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-lf",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 2
+      }
+    },
+    {
+      "id": "940c7f31-690f-4e2f-be40-487adb17d4ab",
+      "createdAt": "2026-05-23T04:46:58.207Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-ll",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 2
+      }
+    },
+    {
+      "id": "1628d65c-4e92-4ae6-8795-9975e5350843",
+      "createdAt": "2026-05-23T04:46:59.762Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-lm",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 2
+      }
+    },
+    {
+      "id": "eac9039c-53c3-4d73-a381-8c77aeb839a9",
+      "createdAt": "2026-05-23T04:47:00.619Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-ln",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 2
+      }
+    },
+    {
+      "id": "9e816281-d5bd-48e6-8ac3-82cd2662dda1",
+      "createdAt": "2026-05-23T04:47:08.323Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-lp",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 2
+      }
+    },
+    {
+      "id": "3fd01cdf-35ca-4ecc-9e75-b3babaa2316d",
+      "createdAt": "2026-05-23T04:47:09.864Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-lu",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "aded24d2-4b71-494f-af6f-0228515f5362",
+      "createdAt": "2026-05-23T04:47:11.929Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-lv",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 0
+      }
+    },
+    {
+      "id": "b23d45d0-49e5-47ed-98d0-b71d08eef547",
+      "createdAt": "2026-05-23T04:47:13.922Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-lz",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "f932a729-81c1-4f69-ac16-561b3452c75d",
+      "createdAt": "2026-05-23T04:47:17.645Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-m0",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "2f8d424f-ccff-4a90-9b2e-c9b097f88275",
+      "createdAt": "2026-05-23T04:47:20.144Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-m4",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "dd4fb541-128b-4c04-877f-a415ce78b1e4",
+      "createdAt": "2026-05-23T04:47:21.878Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-m5",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "eb28dade-28a1-443a-98af-fa1cf7014b84",
+      "createdAt": "2026-05-23T04:47:28.451Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-m9",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "4dc9d930-29e8-4bcb-969f-539fe28562e2",
+      "createdAt": "2026-05-23T04:47:29.579Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-mb",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "8342d8fd-c72a-43a2-9047-deea13d3d5ad",
+      "createdAt": "2026-05-23T04:47:33.142Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-me",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "d485e924-1cb8-45a2-aa6e-a822a3cadcde",
+      "createdAt": "2026-05-23T04:48:11.161Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-mk",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "d6cf0ee9-bf4c-4205-843f-ea1c91939c6d",
+      "createdAt": "2026-05-23T04:48:12.345Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-mm",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "302ce33e-f186-42ff-aa42-8b80b6c20815",
+      "createdAt": "2026-05-23T04:48:14.595Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-mn",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "30560851-9093-4e7e-82d0-d8ce77bdebee",
+      "createdAt": "2026-05-23T04:48:23.287Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-mp",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "10098551-2b9c-4780-b863-78e3b8587446",
+      "createdAt": "2026-05-23T04:49:36.495Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-mv",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "2b055bc2-a177-41eb-936b-d796679f79d2",
+      "createdAt": "2026-05-23T04:49:41.385Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-mw",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "e338b0c4-8167-40bc-b3ec-76781cfd8543",
+      "createdAt": "2026-05-23T04:49:42.291Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-my",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "2a45250a-76e4-4802-be3a-d324b825de68",
+      "createdAt": "2026-05-23T04:49:44.639Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-mz",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "a059ce12-f102-4870-b6b3-357d05c663a0",
+      "createdAt": "2026-05-23T04:49:45.608Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-n2",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "6898f62b-8d15-4953-a6e9-2a323558afc0",
+      "createdAt": "2026-05-23T04:49:46.670Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-n3",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "fbabd5bd-e93a-49eb-9efe-a7e2bb5e8baf",
+      "createdAt": "2026-05-23T04:49:47.878Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-n5",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "7a651b20-49a9-4e51-94ce-761cd16c1255",
+      "createdAt": "2026-05-23T04:49:49.006Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-n6",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "f270f768-265e-4c0b-a72d-ebd75042d1f2",
+      "createdAt": "2026-05-23T04:49:50.194Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-n8",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "61eec892-77c3-4a53-8ebb-618a87d8ae5c",
+      "createdAt": "2026-05-23T04:49:55.425Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-nc",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "b99f4c60-bce4-4b73-951f-2bb1bb418c1e",
+      "createdAt": "2026-05-23T04:50:01.848Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-nf",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "b6da3597-cc4f-425a-9241-550bb53a3be6",
+      "createdAt": "2026-05-23T04:50:03.004Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-ng",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "cd89cdc1-f314-4c03-a2d5-9e9bb10116ea",
+      "createdAt": "2026-05-23T04:50:04.155Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-nh",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "010c5c94-fe5d-4048-b64c-cb9e8c366113",
+      "createdAt": "2026-05-23T04:50:04.967Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-ni",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "d121a051-96b1-4f4c-849e-8149df4697f1",
+      "createdAt": "2026-05-23T04:50:48.029Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-nm",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 2
+      }
+    },
+    {
+      "id": "85f9d63b-2d3f-4e4f-83c6-3ffb314c378f",
+      "createdAt": "2026-05-23T04:50:55.545Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-no",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 2
+      }
+    },
+    {
+      "id": "2710ab56-28a9-44cc-a61a-c0e41f97cab5",
+      "createdAt": "2026-05-23T04:50:56.289Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-np",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "b2407eb4-81be-43f7-9b62-fadf6c56f2bc",
+      "createdAt": "2026-05-23T04:50:57.559Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-nq",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "2231c01a-f4f6-4768-b46b-61b3d4abc4a7",
+      "createdAt": "2026-05-23T04:50:58.678Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-nr",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "614936d4-bd27-4ccc-b598-d9a59a44e52a",
+      "createdAt": "2026-05-23T04:51:00.120Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-ns",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "69a7157a-6893-484f-b8c0-6ae4353655ba",
+      "createdAt": "2026-05-23T04:51:01.407Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-nu",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "3f6c9086-2f1e-4198-bda7-ad4c034ace58",
+      "createdAt": "2026-05-23T04:51:57.869Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-ny",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 2
+      }
+    },
+    {
+      "id": "0522cd89-a299-4b48-9856-0a09bbbf7ad0",
+      "createdAt": "2026-05-23T04:51:59.132Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-nz",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 2
+      }
+    },
+    {
+      "id": "dbd2db02-72bc-4f66-b076-05778636fac8",
+      "createdAt": "2026-05-23T04:51:59.985Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-o1",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 3
+      }
+    },
+    {
+      "id": "afa9043d-9d76-4214-8f43-9df9d3252170",
+      "createdAt": "2026-05-23T04:52:05.939Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-o3",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 3
+      }
+    },
+    {
+      "id": "64802116-31bc-44db-9b7d-9acceff6dca7",
+      "createdAt": "2026-05-23T04:52:09.691Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-o4",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 3
+      }
+    },
+    {
+      "id": "64eaafd0-988b-4873-935c-7b7358fa4793",
+      "createdAt": "2026-05-23T04:52:10.920Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-o5",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 3
+      }
+    },
+    {
+      "id": "4761adc8-e5aa-4429-8d6e-d10a856edd7a",
+      "createdAt": "2026-05-23T04:52:12.079Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-o7",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 3
+      }
+    },
+    {
+      "id": "0b9ea294-eee4-48c3-9edc-ff23cfe50c47",
+      "createdAt": "2026-05-23T04:52:13.510Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-o8",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 3
+      }
+    },
+    {
+      "id": "cbb27750-8fae-4700-ad37-c08118d0264b",
+      "createdAt": "2026-05-23T04:52:14.807Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-o9",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 2
+      }
+    },
+    {
+      "id": "1cd765b0-c94d-4b3f-915d-9cd796bacea8",
+      "createdAt": "2026-05-23T04:52:40.924Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-of",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 2
+      }
+    },
+    {
+      "id": "b1359d09-bc58-4225-8572-f4ff6326f5a2",
+      "createdAt": "2026-05-23T04:56:29.037Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-ot",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 2
+      }
+    },
+    {
+      "id": "33161f3b-9fa6-422e-b0e4-a06218e1fabd",
+      "createdAt": "2026-05-23T04:57:03.661Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-ox",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 3
+      }
+    },
+    {
+      "id": "dacdb554-e9fd-4285-b048-6c859a78f0fa",
+      "createdAt": "2026-05-23T04:57:30.218Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-oz",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 2
+      }
+    },
+    {
+      "id": "f06b9bdb-b19e-4be1-8c25-df05058b181d",
+      "createdAt": "2026-05-23T05:03:18.710Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-p7",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 3
+      }
+    },
+    {
+      "id": "32c2f101-7e95-44b0-9e90-dc9cc1f6774b",
+      "createdAt": "2026-05-23T05:03:22.038Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-p8",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 2
+      }
+    },
+    {
+      "id": "f28dc097-71fd-4adf-885a-4f033ae347aa",
+      "createdAt": "2026-05-23T05:03:26.655Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-pa",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 2
+      }
+    },
+    {
+      "id": "51757e53-fbd5-45b3-9d79-b3e607de72d4",
+      "createdAt": "2026-05-23T05:03:27.974Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-pb",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 2
+      }
+    },
+    {
+      "id": "271e0c95-00e5-4b9e-b94e-f188613f9847",
+      "createdAt": "2026-05-23T05:03:28.672Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-pc",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 2
+      }
+    },
+    {
+      "id": "0b20ddeb-be65-43b4-aada-b1d00e13f691",
+      "createdAt": "2026-05-23T05:03:30.425Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-pd",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 2
+      }
+    },
+    {
+      "id": "7a941883-cb40-4a8d-b6ed-a11229d8bbc6",
+      "createdAt": "2026-05-23T05:03:32.559Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-pf",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 2
+      }
+    },
+    {
+      "id": "89ce2b92-31bd-46e7-afe9-5f3ff49633b0",
+      "createdAt": "2026-05-23T05:03:44.657Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-ph",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 2
+      }
+    },
+    {
+      "id": "a72ae186-8510-4ff9-8956-b4919f96f3ed",
+      "createdAt": "2026-05-23T05:03:47.478Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-pi",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 2
+      }
+    },
+    {
+      "id": "a82ac41f-91d5-43e3-b3a0-ab4c6876f805",
+      "createdAt": "2026-05-23T05:03:49.891Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-pk",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 2
+      }
+    },
+    {
+      "id": "2948a0c1-14bd-42da-b7b0-bb26b472ea2a",
+      "createdAt": "2026-05-23T05:04:01.440Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-po",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 3
+      }
+    },
+    {
+      "id": "1fae082b-03b8-40f0-a1a0-752f0b1fd289",
+      "createdAt": "2026-05-23T05:04:03.218Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-pp",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 2
+      }
+    },
+    {
+      "id": "c73bf79a-f474-4c3f-a16f-0c964432a9a7",
+      "createdAt": "2026-05-23T05:04:05.492Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-pq",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 2
+      }
+    },
+    {
+      "id": "1640fc57-be42-4c7c-babd-f1ca4570706e",
+      "createdAt": "2026-05-23T05:04:06.796Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-ps",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "d49e4710-9b92-4241-b4a5-f533e2dcb17f",
+      "createdAt": "2026-05-23T05:04:08.053Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-pt",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "14da08b9-262b-466b-b678-93490faa5b75",
+      "createdAt": "2026-05-23T05:04:09.202Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-pu",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 0
+      }
+    },
+    {
+      "id": "610a5203-5b3b-49bb-a128-5fee7f73cebc",
+      "createdAt": "2026-05-23T05:04:11.836Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-py",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "293951ad-b3e3-4a5d-befb-e57ceb4a7308",
+      "createdAt": "2026-05-23T05:04:13.683Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-pz",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "b384e93e-edb7-4811-a7a5-8dbf7cf76dac",
+      "createdAt": "2026-05-23T05:04:14.602Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-q0",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "8016063c-aef8-4847-b46b-617c03e5ad53",
+      "createdAt": "2026-05-23T05:04:16.147Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-q1",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "27e89ff5-f901-405e-9403-bc9a1dd4f6d1",
+      "createdAt": "2026-05-23T05:04:17.141Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-q3",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 1
+      }
+    },
+    {
+      "id": "420e5f3b-5aa7-4fa2-b5f1-13bd91411ff5",
+      "createdAt": "2026-05-23T05:04:18.352Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-q4",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true,
+        "startupAppCount": 0,
+        "workspaceWindowCount": 0
       }
     }
   ]

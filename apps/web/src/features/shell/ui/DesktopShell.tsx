@@ -22,6 +22,7 @@ import {
 import { apiGet, apiPatch, apiPost } from '../../../shared/api/client';
 import { CalculatorPanel } from '../../apps/ui/CalculatorPanel';
 import { CalendarPanel } from '../../apps/ui/CalendarPanel';
+import { ClipboardManagerPanel } from '../../apps/ui/ClipboardManagerPanel';
 import { EditorPanel } from '../../apps/ui/EditorPanel';
 import { ImageEditorPanel } from '../../apps/ui/ImageEditorPanel';
 import { NotesPanel } from '../../apps/ui/NotesPanel';
@@ -29,6 +30,10 @@ import { TaskManagerPanel } from '../../apps/ui/TaskManagerPanel';
 import { TerminalPanel } from '../../apps/ui/TerminalPanel';
 import { ControlCenterPanel } from '../../control/ui/ControlCenterPanel';
 import { FilesAppPanel } from '../../files/ui/FilesAppPanel';
+import {
+	installGlobalNotificationApi,
+	subscribeAppNotifications,
+} from '../model/notification-stream';
 import { useShellStore } from '../model/useShellStore';
 import { DesktopIcon } from './DesktopIcon';
 import { WindowFrame } from './WindowFrame';
@@ -118,6 +123,20 @@ type ApplicationContextMenuState = {
 	app: DiscoverableApp;
 };
 
+type ShellNotification = {
+	id: string;
+	message: string;
+	createdAt: number;
+	level: 'info' | 'error';
+	read: boolean;
+};
+
+type ClipboardEntry = {
+	id: string;
+	text: string;
+	createdAt: number;
+};
+
 type TaskbarWindowGroup = {
 	appId: string;
 	title: string;
@@ -175,6 +194,7 @@ const APP_GLYPHS: Record<string, string> = {
 	'design-system': '🎨',
 	'image-editor': '🖼️',
 	'task-manager': '📊',
+	'clipboard-manager': '📋',
 };
 
 const RUN_APP_ALIASES: Record<string, string[]> = {
@@ -186,9 +206,14 @@ const RUN_APP_ALIASES: Record<string, string[]> = {
 	calendar: ['date'],
 	calculator: ['calc'],
 	'task-manager': ['taskmgr', 'processes'],
+	'clipboard-manager': ['clipboard', 'clip', 'pasteboard'],
 };
 
 const RUN_HISTORY_STORAGE_KEY = 'helios.run-history';
+const CLIPBOARD_HISTORY_STORAGE_KEY = 'helios.clipboard-history';
+
+const EDITOR_FILE_PATTERN = /\.(txt|md|json|ya?ml|xml|ts|tsx|js|jsx|css|scss|html?|py|sh|ini|csv)$/i;
+const IMAGE_FILE_PATTERN = /\.(png|jpe?g|gif|webp|bmp|svg)$/i;
 
 const BUILTIN_ICON_GLYPHS: Record<string, string> = {
 	calculator: '🧮',
@@ -200,6 +225,7 @@ const BUILTIN_ICON_GLYPHS: Record<string, string> = {
 	editor: '✏️',
 	'image-editor': '🖼️',
 	'task-manager': '📊',
+	'clipboard-manager': '📋',
 	folder: '📁',
 	file: '📄',
 	star: '⭐',
@@ -354,6 +380,12 @@ export function DesktopShell({
 		useState<TaskbarGroupContextMenuState | null>(null);
 	const [applicationContextMenu, setApplicationContextMenu] =
 		useState<ApplicationContextMenuState | null>(null);
+	const [minimizingWindowIds, setMinimizingWindowIds] = useState<string[]>([]);
+	const [closingWindowIds, setClosingWindowIds] = useState<string[]>([]);
+	const [restoringWindowIds, setRestoringWindowIds] = useState<string[]>([]);
+	const [notifications, setNotifications] = useState<ShellNotification[]>([]);
+	const [notificationCenterOpen, setNotificationCenterOpen] = useState(false);
+	const [clipboardHistory, setClipboardHistory] = useState<ClipboardEntry[]>([]);
 	const [taskbarOpenCategory, setTaskbarOpenCategory] = useState<DiscoverableApp['category'] | null>(null);
 	const [openGroupMenuAppId, setOpenGroupMenuAppId] = useState<string | null>(null);
 	const [showMoreOpen, setShowMoreOpen] = useState(false);
@@ -364,10 +396,14 @@ export function DesktopShell({
 	const [clockLabel, setClockLabel] = useState('');
 	const [maxVisibleTaskbarGroups, setMaxVisibleTaskbarGroups] = useState(8);
 	const canvasRef = useRef<HTMLElement | null>(null);
+	const taskbarRef = useRef<HTMLElement | null>(null);
 	const taskbarWindowsRef = useRef<HTMLDivElement | null>(null);
 	const applicationsMenuRef = useRef<HTMLDetailsElement | null>(null);
 	const runDialogInputRef = useRef<HTMLInputElement | null>(null);
 	const dragStateRef = useRef<DragState | null>(null);
+	const minimizeTimersRef = useRef<Record<string, number>>({});
+	const closeTimersRef = useRef<Record<string, number>>({});
+	const restoreTimersRef = useRef<Record<string, number>>({});
 	const groupHoverTimerRef = useRef<number | null>(null);
 	const showMoreHoverTimerRef = useRef<number | null>(null);
 	const applicationsHoverTimerRef = useRef<number | null>(null);
@@ -407,6 +443,17 @@ export function DesktopShell({
 		})).filter((group) => group.apps.length > 0);
 	}, [apps]);
 
+	const openWithApps = useMemo(
+		() =>
+			apps
+				.filter((app) => app.canLaunch && app.id !== 'files')
+				.map((app) => ({
+					id: app.id,
+					name: app.name,
+				})),
+		[apps],
+	);
+
 	const runDialogMatches = useMemo(() => {
 		const normalized = runDialogQuery.trim().toLowerCase();
 		const launchableApps = apps.filter((app) => app.canLaunch);
@@ -430,6 +477,11 @@ export function DesktopShell({
 			})
 			.slice(0, 8);
 	}, [apps, runDialogQuery, runHistory]);
+
+	const unreadNotificationCount = useMemo(
+		() => notifications.filter((item) => !item.read).length,
+		[notifications],
+	);
 
 	const taskbarWindowGroups = useMemo<TaskbarWindowGroup[]>(() => {
 		const groups = new Map<string, TaskbarWindowGroup>();
@@ -557,13 +609,7 @@ export function DesktopShell({
 						if (!shortcut.path) {
 							return;
 						}
-
-						if (isImageFilePath(shortcut.path)) {
-							void handleOpenFileInImageEditor(shortcut.path);
-							return;
-						}
-
-						void handleOpenFileInEditor(shortcut.path);
+						void openPathByAssociation(shortcut.path);
 					},
 				}));
 
@@ -678,6 +724,7 @@ export function DesktopShell({
 				setApplicationContextMenu(null);
 				setOpenGroupMenuAppId(null);
 				setShowMoreOpen(false);
+				setNotificationCenterOpen(false);
 				if (applicationsMenuRef.current) {
 					applicationsMenuRef.current.open = false;
 				}
@@ -688,6 +735,7 @@ export function DesktopShell({
 				target.closest('.desktop-context-menu') ||
 				target.closest('.desktop-icon-slot') ||
 				target.closest('.taskbar-context-menu') ||
+				target.closest('.notification-center') ||
 				target.closest('.applications-menu--taskbar') ||
 				target.closest('.taskbar-group-menu') ||
 				target.closest('.taskbar-show-more-menu')
@@ -701,6 +749,7 @@ export function DesktopShell({
 			setApplicationContextMenu(null);
 			setOpenGroupMenuAppId(null);
 			setShowMoreOpen(false);
+			setNotificationCenterOpen(false);
 			if (applicationsMenuRef.current) {
 				applicationsMenuRef.current.open = false;
 			}
@@ -730,6 +779,7 @@ export function DesktopShell({
 				setApplicationContextMenu(null);
 				setOpenGroupMenuAppId(null);
 				setShowMoreOpen(false);
+				setNotificationCenterOpen(false);
 				if (applicationsMenuRef.current) {
 					applicationsMenuRef.current.open = false;
 				}
@@ -886,6 +936,147 @@ export function DesktopShell({
 		setError(null);
 	}
 
+	function normalizeNotificationText(message: string): string {
+		return message.trim().replace(/\.+\s*$/, '');
+	}
+
+	const pushNotification = useCallback((message: string, level: 'info' | 'error' = 'info'): void => {
+		const normalizedMessage = normalizeNotificationText(message);
+		if (!normalizedMessage) {
+			return;
+		}
+
+		setNotifications((previous) => [
+			{
+				id: crypto.randomUUID(),
+				message: normalizedMessage,
+				createdAt: Date.now(),
+				level,
+				read: false,
+			},
+			...previous,
+		].slice(0, 30));
+	}, []);
+
+	function dismissNotification(notificationId: string): void {
+		setNotifications((previous) =>
+			previous.filter((notification) => notification.id !== notificationId),
+		);
+	}
+
+	function markNotificationsRead(): void {
+		setNotifications((previous) => previous.map((item) => ({ ...item, read: true })));
+	}
+
+	function clearNotifications(): void {
+		setNotifications([]);
+	}
+
+	function addClipboardEntry(text: string): void {
+		const trimmed = text.trim();
+		if (!trimmed) {
+			return;
+		}
+
+		setClipboardHistory((previous) => {
+			const next = [
+				{ id: crypto.randomUUID(), text: trimmed, createdAt: Date.now() },
+				...previous.filter((entry) => entry.text !== trimmed),
+			].slice(0, 25);
+
+			try {
+				window.localStorage.setItem(CLIPBOARD_HISTORY_STORAGE_KEY, JSON.stringify(next));
+			} catch {
+				// Ignore local storage failures.
+			}
+
+			return next;
+		});
+	}
+
+	async function captureSystemClipboard(): Promise<void> {
+		try {
+			const text = await navigator.clipboard.readText();
+			if (!text.trim()) {
+				pushNotification('System clipboard is empty.', 'error');
+				return;
+			}
+
+			addClipboardEntry(text);
+			pushNotification('Captured clipboard text.');
+		} catch {
+			pushNotification('Clipboard read failed. Browser permissions may block access.', 'error');
+		}
+	}
+
+	async function copyClipboardEntry(entry: ClipboardEntry): Promise<void> {
+		try {
+			await navigator.clipboard.writeText(entry.text);
+			addClipboardEntry(entry.text);
+			pushNotification('Copied clipboard item to system clipboard.');
+		} catch {
+			pushNotification('Clipboard write failed.', 'error');
+		}
+	}
+
+	function clearClipboardHistory(): void {
+		setClipboardHistory([]);
+		try {
+			window.localStorage.removeItem(CLIPBOARD_HISTORY_STORAGE_KEY);
+		} catch {
+			// Ignore local storage failures.
+		}
+		pushNotification('Clipboard history cleared.');
+	}
+
+	function associatedAppIdForPath(path: string): string | null {
+		if (IMAGE_FILE_PATTERN.test(path)) {
+			return 'image-editor';
+		}
+
+		if (EDITOR_FILE_PATTERN.test(path)) {
+			return 'editor';
+		}
+
+		return null;
+	}
+
+	async function openPathWithApp(path: string, appId: string): Promise<void> {
+		if (appId === 'image-editor') {
+			await handleOpenFileInImageEditor(path);
+			pushNotification(`Opened ${path} in Image Editor.`);
+			return;
+		}
+
+		if (appId === 'editor') {
+			await handleOpenFileInEditor(path);
+			pushNotification(`Opened ${path} in Text Editor.`);
+			return;
+		}
+
+		const app = apps.find((entry) => entry.id === appId);
+		if (!app) {
+			pushNotification(`App ${appId} is unavailable.`, 'error');
+			return;
+		}
+
+		const launched = await handleLaunch(app);
+		if (launched) {
+			pushNotification(`Opened ${path} with ${app.name}.`);
+		}
+	}
+
+	async function openPathByAssociation(path: string): Promise<void> {
+		const association = associatedAppIdForPath(path);
+		if (!association) {
+			await handleOpenFileInEditor(path);
+			pushNotification(`Opened ${path} in Text Editor.`);
+			return;
+		}
+
+		await openPathWithApp(path, association);
+	}
+
 	async function removeShortcut(shortcutId: string): Promise<void> {
 		if (!desktopPreferences || !canWriteDesktopPreferences) {
 			return;
@@ -1040,12 +1231,14 @@ export function DesktopShell({
 				{ path: `/${name}` },
 			);
 			setError(null);
+			pushNotification(`Created folder ${name}.`);
 		} catch (requestError) {
 			setError(
 				requestError instanceof Error
 					? requestError.message
 					: 'Could not create folder',
 			);
+			pushNotification(`Could not create folder ${name}.`, 'error');
 		}
 	}
 
@@ -1057,12 +1250,14 @@ export function DesktopShell({
 				{ path: `/${name}` },
 			);
 			setError(null);
+			pushNotification(`Created file ${name}.`);
 		} catch (requestError) {
 			setError(
 				requestError instanceof Error
 					? requestError.message
 					: 'Could not create file',
 			);
+			pushNotification(`Could not create file ${name}.`, 'error');
 		}
 	}
 
@@ -1106,6 +1301,7 @@ export function DesktopShell({
 				{},
 			);
 			launchWindow(app.id, app.name);
+			pushNotification(`Launched ${app.name}.`);
 			return true;
 		} catch (requestError) {
 			setError(
@@ -1113,6 +1309,7 @@ export function DesktopShell({
 					? requestError.message
 					: `Unable to launch ${app.name}`,
 			);
+			pushNotification(`Unable to launch ${app.name}.`, 'error');
 			return false;
 		}
 	}
@@ -1267,6 +1464,26 @@ export function DesktopShell({
 			cancelled = true;
 		};
 	}, [canReadDesktopPreferences, loadDesktopPreferences, user.username]);
+
+	useEffect(() => {
+		const uninstallGlobalApi = installGlobalNotificationApi();
+		const appNameById = new Map(apps.map((app) => [app.id, app.name]));
+		const unsubscribe = subscribeAppNotifications((notification) => {
+			const sourceName =
+				notification.sourceAppName ??
+				(notification.sourceAppId ? appNameById.get(notification.sourceAppId) : undefined) ??
+				notification.sourceAppId;
+			const message = sourceName
+				? `[${sourceName}] ${notification.message}`
+				: notification.message;
+			pushNotification(message, notification.level ?? 'info');
+		});
+
+		return () => {
+			unsubscribe();
+			uninstallGlobalApi();
+		};
+	}, [apps, pushNotification]);
 
 	useEffect(() => {
 		if (
@@ -1453,7 +1670,7 @@ export function DesktopShell({
 			setOpenGroupMenuAppId(appId);
 			setShowMoreOpen(false);
 			groupHoverTimerRef.current = null;
-		}, 3000);
+		}, 2000);
 	}
 
 	function scheduleOpenShowMoreMenu(): void {
@@ -1462,7 +1679,7 @@ export function DesktopShell({
 			setShowMoreOpen(true);
 			setOpenGroupMenuAppId(null);
 			showMoreHoverTimerRef.current = null;
-		}, 3000);
+		}, 2000);
 	}
 
 	function scheduleOpenApplicationsMenu(): void {
@@ -1472,7 +1689,96 @@ export function DesktopShell({
 				applicationsMenuRef.current.open = true;
 			}
 			applicationsHoverTimerRef.current = null;
-		}, 3000);
+		}, 2000);
+	}
+
+	function startRestoreAnimation(windowId: string): void {
+		setRestoringWindowIds((previous) =>
+			previous.includes(windowId) ? previous : [...previous, windowId],
+		);
+
+		const existing = restoreTimersRef.current[windowId];
+		if (existing) {
+			window.clearTimeout(existing);
+		}
+
+		restoreTimersRef.current[windowId] = window.setTimeout(() => {
+			setRestoringWindowIds((previous) => previous.filter((id) => id !== windowId));
+			delete restoreTimersRef.current[windowId];
+		}, 220);
+	}
+
+	function taskbarPullVectorForWindow(windowItem: {
+		id: string;
+		appId: string;
+		x: number;
+		y: number;
+		width: number;
+		height: number;
+		maximized: boolean;
+	}): { x: number; y: number } {
+		const canvasRect = canvasRef.current?.getBoundingClientRect();
+		const windowCenterX = canvasRect
+			? canvasRect.left + (windowItem.maximized ? canvasRect.width / 2 : windowItem.x + windowItem.width / 2)
+			: window.innerWidth / 2;
+		const windowCenterY = canvasRect
+			? canvasRect.top + (windowItem.maximized ? canvasRect.height / 2 : windowItem.y + windowItem.height / 2)
+			: window.innerHeight / 2;
+
+		let targetX = window.innerWidth / 2;
+		let targetY = window.innerHeight - 20;
+
+		const taskbarButton = taskbarRef.current?.querySelector<HTMLElement>(
+			`[data-taskbar-app-id="${windowItem.appId}"]`,
+		);
+		if (taskbarButton) {
+			const rect = taskbarButton.getBoundingClientRect();
+			targetX = rect.left + rect.width / 2;
+			targetY = rect.top + rect.height / 2;
+		} else if (taskbarRef.current) {
+			const taskbarRect = taskbarRef.current.getBoundingClientRect();
+			targetX = taskbarRect.left + taskbarRect.width / 2;
+			targetY = taskbarRect.top + taskbarRect.height / 2;
+		}
+
+		return {
+			x: Math.round(targetX - windowCenterX),
+			y: Math.round(targetY - windowCenterY),
+		};
+	}
+
+	function minimizeWindowAnimated(windowId: string): void {
+		setMinimizingWindowIds((previous) =>
+			previous.includes(windowId) ? previous : [...previous, windowId],
+		);
+
+		const existing = minimizeTimersRef.current[windowId];
+		if (existing) {
+			window.clearTimeout(existing);
+		}
+
+		minimizeTimersRef.current[windowId] = window.setTimeout(() => {
+			minimizeWindow(windowId);
+			setMinimizingWindowIds((previous) => previous.filter((id) => id !== windowId));
+			delete minimizeTimersRef.current[windowId];
+		}, 190);
+	}
+
+	function closeWindowAnimated(windowId: string): void {
+		setClosingWindowIds((previous) =>
+			previous.includes(windowId) ? previous : [...previous, windowId],
+		);
+
+		const existing = closeTimersRef.current[windowId];
+		if (existing) {
+			window.clearTimeout(existing);
+		}
+
+		closeTimersRef.current[windowId] = window.setTimeout(() => {
+			closeWindow(windowId);
+			setClosingWindowIds((previous) => previous.filter((id) => id !== windowId));
+			delete closeTimersRef.current[windowId];
+		}, 190);
 	}
 
 	function openRunDialog(): void {
@@ -1513,6 +1819,7 @@ export function DesktopShell({
 
 	function restoreAndFocusWindow(windowId: string): void {
 		restoreWindow(windowId);
+		startRestoreAnimation(windowId);
 		focusWindow(windowId);
 		setOpenGroupMenuAppId(null);
 		setShowMoreOpen(false);
@@ -1545,7 +1852,7 @@ export function DesktopShell({
 
 	function closeAllInGroup(group: TaskbarWindowGroup): void {
 		for (const windowItem of group.windows) {
-			terminateWindow(windowItem.id);
+			closeWindowAnimated(windowItem.id);
 		}
 		setTaskbarGroupContextMenu(null);
 		setOpenGroupMenuAppId(null);
@@ -1554,7 +1861,7 @@ export function DesktopShell({
 	function minimizeAllWindows(): void {
 		for (const windowItem of windows) {
 			if (!windowItem.minimized) {
-				minimizeWindow(windowItem.id);
+				minimizeWindowAnimated(windowItem.id);
 			}
 		}
 	}
@@ -1618,7 +1925,7 @@ export function DesktopShell({
 			return;
 		}
 
-		minimizeWindow(topWindowId);
+		minimizeWindowAnimated(topWindowId);
 	}
 
 	function toggleDesktopVisibility(): void {
@@ -1684,6 +1991,53 @@ export function DesktopShell({
 	}, []);
 
 	useEffect(() => {
+		try {
+			const raw = window.localStorage.getItem(CLIPBOARD_HISTORY_STORAGE_KEY);
+			if (!raw) {
+				return;
+			}
+
+			const parsed = JSON.parse(raw);
+			if (!Array.isArray(parsed)) {
+				return;
+			}
+
+			const normalized = parsed
+				.filter(
+					(value): value is ClipboardEntry =>
+						typeof value === 'object' &&
+						value !== null &&
+						typeof (value as ClipboardEntry).id === 'string' &&
+						typeof (value as ClipboardEntry).text === 'string' &&
+						typeof (value as ClipboardEntry).createdAt === 'number',
+				)
+				.slice(0, 25);
+			setClipboardHistory(normalized);
+		} catch {
+			// Ignore storage parse/load errors.
+		}
+	}, []);
+
+	useEffect(() => {
+		const onCopy = (event: ClipboardEvent): void => {
+			const copiedText =
+				event.clipboardData?.getData('text/plain') ??
+				window.getSelection()?.toString() ??
+				'';
+			if (!copiedText.trim()) {
+				return;
+			}
+
+			addClipboardEntry(copiedText);
+		};
+
+		window.addEventListener('copy', onCopy);
+		return () => {
+			window.removeEventListener('copy', onCopy);
+		};
+	}, []);
+
+	useEffect(() => {
 		if (!runDialogOpen) {
 			return;
 		}
@@ -1707,6 +2061,15 @@ export function DesktopShell({
 			clearGroupHoverTimer();
 			clearShowMoreHoverTimer();
 			clearApplicationsHoverTimer();
+			for (const timer of Object.values(minimizeTimersRef.current)) {
+				window.clearTimeout(timer);
+			}
+			for (const timer of Object.values(closeTimersRef.current)) {
+				window.clearTimeout(timer);
+			}
+			for (const timer of Object.values(restoreTimersRef.current)) {
+				window.clearTimeout(timer);
+			}
 		};
 	}, []);
 
@@ -1936,7 +2299,7 @@ export function DesktopShell({
 									onClick={() => {
 										const first = taskbarGroupContextMenu.group.windows[0];
 										if (first) {
-											terminateWindow(first.id);
+											closeWindowAnimated(first.id);
 										}
 										setTaskbarGroupContextMenu(null);
 									}}
@@ -1989,14 +2352,26 @@ export function DesktopShell({
 					</div>
 				) : null}
 				{windows
-					.filter((windowItem) => !windowItem.minimized)
-					.map((windowItem) => (
+					.filter(
+						(windowItem) =>
+							!windowItem.minimized ||
+							minimizingWindowIds.includes(windowItem.id) ||
+							closingWindowIds.includes(windowItem.id),
+					)
+					.map((windowItem) => {
+						const pullVector = taskbarPullVectorForWindow(windowItem);
+						return (
 						<WindowFrame
 							key={windowItem.id}
 							windowItem={windowItem}
+							isMinimizing={minimizingWindowIds.includes(windowItem.id)}
+							isClosing={closingWindowIds.includes(windowItem.id)}
+							isRestoring={restoringWindowIds.includes(windowItem.id)}
+							minimizePullX={pullVector.x}
+							minimizePullY={pullVector.y}
 							onFocus={focusWindow}
-							onClose={closeWindow}
-							onMinimize={minimizeWindow}
+							onClose={closeWindowAnimated}
+							onMinimize={minimizeWindowAnimated}
 							onToggleMaximize={toggleMaximizeWindow}
 							onMove={moveWindow}
 							onResize={resizeWindow}
@@ -2009,6 +2384,13 @@ export function DesktopShell({
 									onOpenInImageEditor={(path) => {
 										void handleOpenFileInImageEditor(path);
 									}}
+									onOpenWithDefault={(path) => {
+										void openPathByAssociation(path);
+									}}
+									onOpenWithApp={(path, appId) => {
+										void openPathWithApp(path, appId);
+									}}
+									openWithApps={openWithApps}
 								/>
 							) : ['control', 'settings', 'design-system'].includes(windowItem.appId) ? (
 								<ControlCenterPanel
@@ -2036,6 +2418,13 @@ export function DesktopShell({
 								<NotesPanel />
 							) : windowItem.appId === 'task-manager' ? (
 								<TaskManagerPanel />
+							) : windowItem.appId === 'clipboard-manager' ? (
+								<ClipboardManagerPanel
+									history={clipboardHistory}
+									onCopyEntry={copyClipboardEntry}
+									onClearHistory={clearClipboardHistory}
+									onCaptureFromSystem={captureSystemClipboard}
+								/>
 							) : windowItem.appId === 'image-editor' ? (
 								<ImageEditorPanel openRequest={imageEditorOpenRequest} />
 							) : (
@@ -2045,7 +2434,8 @@ export function DesktopShell({
 								</>
 							)}
 						</WindowFrame>
-					))}
+						);
+					})}
 			</section>
 			{runDialogOpen ? (
 				<div
@@ -2131,7 +2521,7 @@ export function DesktopShell({
 					</div>
 				</div>
 			) : null}
-			<footer className='taskbar'>
+			<footer ref={taskbarRef} className='taskbar'>
 				<div className='taskbar-left'>
 					<button
 						type='button'
@@ -2243,6 +2633,7 @@ export function DesktopShell({
 									<button
 										type='button'
 										className={`taskbar-item${hasOpenInstance ? '' : ' is-minimized'}`}
+										data-taskbar-app-id={group.appId}
 										onMouseEnter={() => {
 											if (group.windows.length > 1) {
 												scheduleOpenGroupMenu(group.appId);
@@ -2329,6 +2720,7 @@ export function DesktopShell({
 													key={`overflow-${group.appId}`}
 													type='button'
 													className='taskbar-group-menu-item'
+													data-taskbar-app-id={group.appId}
 													onClick={() => restoreAndFocusWindow(topInstance.id)}
 														onContextMenu={(event) => {
 															event.preventDefault();
@@ -2359,6 +2751,61 @@ export function DesktopShell({
 				</div>
 
 				<div className='taskbar-right'>
+					<div className='notification-center'>
+						<button
+							type='button'
+							className='taskbar-item notification-center-trigger'
+							onClick={() => {
+								setNotificationCenterOpen((current) => {
+									const next = !current;
+									if (next) {
+										markNotificationsRead();
+									}
+									return next;
+								});
+							}}
+							title='Notifications'
+						>
+							Notifications
+							{unreadNotificationCount > 0 ? (
+								<small className='taskbar-count'>{unreadNotificationCount}</small>
+							) : null}
+						</button>
+						{notificationCenterOpen ? (
+							<div className='notification-center-panel'>
+								<div className='notification-center-head'>
+									<strong>Notification Center</strong>
+									<button type='button' onClick={clearNotifications}>
+										Clear
+									</button>
+								</div>
+								{notifications.length === 0 ? (
+									<p className='notification-center-empty'>No notifications yet.</p>
+								) : (
+									<ul className='notification-center-list'>
+										{notifications.map((item) => (
+											<li key={item.id} className={`notification-center-item is-${item.level}`}>
+												<div className='notification-center-item-head'>
+													<p>{item.message}</p>
+													<button
+														type='button'
+														className='notification-dismiss-button'
+														onClick={() => {
+															dismissNotification(item.id);
+														}}
+														title='Dismiss notification'
+													>
+														x
+													</button>
+												</div>
+												<small>{new Date(item.createdAt).toLocaleTimeString()}</small>
+											</li>
+										))}
+									</ul>
+								)}
+							</div>
+						) : null}
+					</div>
 					<button type='button' className='taskbar-show-desktop' onClick={toggleDesktopVisibility} title='Show Desktop (Ctrl+`), Snap with Ctrl+Alt+Arrows'>
 						▭
 					</button>

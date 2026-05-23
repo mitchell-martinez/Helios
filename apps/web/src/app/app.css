@@ -587,7 +587,16 @@ body {
 	border: 1px solid rgba(17, 17, 17, 0.16);
 	box-shadow: 0 26px 46px rgba(0, 0, 0, 0.44);
 	backdrop-filter: blur(16px);
-	transition: transform var(--motion-normal), box-shadow var(--motion-normal);
+	transform-origin: center;
+	transition:
+		left 190ms ease,
+		top 190ms ease,
+		width 190ms ease,
+		height 190ms ease,
+		border-radius 190ms ease,
+		opacity 190ms ease,
+		transform 190ms ease,
+		box-shadow var(--motion-normal);
 	overflow: hidden;
 }
 
@@ -602,6 +611,34 @@ body {
 
 .app-window.is-maximized {
 	border-radius: 0;
+}
+
+.app-window.is-minimizing {
+	opacity: 0;
+	transform: translate(var(--minimize-pull-x, 0px), var(--minimize-pull-y, 220px)) scale(0.18);
+	filter: blur(1px);
+	pointer-events: none;
+}
+
+.app-window.is-closing {
+	opacity: 0;
+	transform: translate(var(--minimize-pull-x, 0px), var(--minimize-pull-y, 220px)) scale(0.12);
+	pointer-events: none;
+}
+
+.app-window.is-restoring {
+	animation: window-restore-bounce 180ms ease-out;
+}
+
+@keyframes window-restore-bounce {
+	0% {
+		opacity: 0.5;
+		transform: scale(0.96);
+	}
+	100% {
+		opacity: 1;
+		transform: scale(1);
+	}
 }
 
 .app-window-header {
@@ -970,6 +1007,22 @@ body {
 .files-editor {
 	grid-template-rows: auto auto 1fr auto;
 	font-size: 0.82rem;
+}
+
+.files-open-with-row {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+}
+
+.files-open-with-row select {
+	flex: 1 1 auto;
+	min-width: 140px;
+	padding: 0.34rem 0.42rem;
+	border-radius: var(--radius-sm);
+	border: 1px solid rgba(255, 255, 255, 0.22);
+	background: rgba(0, 0, 0, 0.22);
+	color: var(--color-text);
 }
 
 @media (max-width: 1080px) {
@@ -1658,6 +1711,103 @@ body {
 	text-align: right;
 }
 
+.notification-center {
+	position: relative;
+}
+
+.notification-center-trigger {
+	min-width: 126px;
+}
+
+.notification-center-panel {
+	position: absolute;
+	right: 0;
+	bottom: calc(100% + 0.45rem);
+	width: min(90vw, 340px);
+	max-height: min(62vh, 460px);
+	display: grid;
+	grid-template-rows: auto 1fr;
+	gap: 0.45rem;
+	padding: 0.5rem;
+	border-radius: var(--radius-md);
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	background: rgba(11, 15, 21, 0.97);
+	box-shadow: 0 18px 34px rgba(0, 0, 0, 0.48);
+	backdrop-filter: blur(12px);
+	z-index: 20020;
+}
+
+.notification-center-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.4rem;
+}
+
+.notification-center-head button {
+	padding: 0.22rem 0.48rem;
+	font-size: 0.75rem;
+}
+
+.notification-center-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 0.34rem;
+	overflow: auto;
+}
+
+.notification-center-item {
+	padding: 0.4rem 0.48rem;
+	border-radius: var(--radius-sm);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	background: rgba(255, 255, 255, 0.03);
+	display: grid;
+	gap: 0.2rem;
+}
+
+.notification-center-item-head {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 0.45rem;
+}
+
+.notification-dismiss-button {
+	padding: 0.08rem 0.34rem;
+	min-width: auto;
+	line-height: 1;
+	font-size: 0.78rem;
+	border-radius: var(--radius-sm);
+	background: rgba(255, 255, 255, 0.1);
+}
+
+.notification-dismiss-button:hover {
+	background: rgba(255, 255, 255, 0.2);
+}
+
+.notification-center-item p,
+.notification-center-item small,
+.notification-center-empty {
+	margin: 0;
+}
+
+.notification-center-item.is-error {
+	border-color: rgba(225, 105, 105, 0.45);
+	background: rgba(126, 30, 30, 0.26);
+}
+
+.notification-center-item small {
+	font-size: 0.72rem;
+	opacity: 0.78;
+}
+
+.notification-center-empty {
+	font-size: 0.8rem;
+	opacity: 0.82;
+}
+
 .run-dialog-backdrop {
 	position: fixed;
 	inset: 0;
@@ -1811,6 +1961,73 @@ body {
 .task-manager-end-task {
 	background: rgba(183, 43, 43, 0.35) !important;
 	border-color: rgba(221, 93, 93, 0.45) !important;
+}
+
+.clipboard-panel {
+	height: 100%;
+	min-height: 0;
+	display: grid;
+	grid-template-rows: auto auto 1fr;
+	gap: 0.6rem;
+	color: var(--color-text);
+}
+
+.clipboard-header h3,
+.clipboard-header p {
+	margin: 0;
+}
+
+.clipboard-header p {
+	font-size: 0.82rem;
+	opacity: 0.84;
+}
+
+.clipboard-actions {
+	display: flex;
+	gap: 0.45rem;
+	flex-wrap: wrap;
+}
+
+.clipboard-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 0.45rem;
+	overflow: auto;
+}
+
+.clipboard-item {
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: var(--radius-md);
+	background: rgba(0, 0, 0, 0.2);
+	padding: 0.48rem;
+	display: grid;
+	gap: 0.32rem;
+}
+
+.clipboard-item-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+
+.clipboard-item pre {
+	margin: 0;
+	white-space: pre-wrap;
+	word-break: break-word;
+	font-family: var(--font-mono);
+	font-size: 0.8rem;
+	line-height: 1.35;
+	max-height: 120px;
+	overflow: auto;
+}
+
+.clipboard-empty {
+	margin: 0;
+	font-size: 0.84rem;
+	opacity: 0.85;
 }
 
 .control-card {
