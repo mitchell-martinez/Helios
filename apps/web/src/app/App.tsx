@@ -36,23 +36,7 @@ type LaunchRequest = {
 	token: number;
 };
 
-const APP_CATEGORIES: DiscoverableApp['category'][] = [
-	'system',
-	'productivity',
-	'communication',
-	'admin',
-	'media',
-	'utility',
-];
-
-const CATEGORY_LABELS: Record<DiscoverableApp['category'], string> = {
-	system: 'System',
-	productivity: 'Productivity',
-	communication: 'Communication',
-	admin: 'Admin',
-	media: 'Media',
-	utility: 'Utility',
-};
+const CONTROL_PANEL_ALIASES = new Set(['control', 'settings', 'design-system']);
 
 export function App(): JSX.Element {
 	const [tokens, setTokens] = useState<DesignTokens>(defaultTokens);
@@ -68,9 +52,6 @@ export function App(): JSX.Element {
 	const [launchRequest, setLaunchRequest] = useState<LaunchRequest | null>(
 		null,
 	);
-	const [openCategory, setOpenCategory] = useState<
-		DiscoverableApp['category'] | null
-	>(null);
 
 	const canWriteTheme = useMemo(
 		() => grantedCapabilities.includes('theme.write'),
@@ -82,31 +63,15 @@ export function App(): JSX.Element {
 		[grantedCapabilities],
 	);
 
-	const appsByCategory = useMemo(() => {
-		return APP_CATEGORIES.map((category) => ({
-			category,
-			label: CATEGORY_LABELS[category],
-			apps: apps.filter((app) => app.category === category),
-		})).filter((group) => group.apps.length > 0);
-	}, [apps]);
+	const visibleApps = useMemo(
+		() => apps.filter((app) => !CONTROL_PANEL_ALIASES.has(app.id) || app.id === 'control'),
+		[apps],
+	);
 
-	useEffect(() => {
-		if (appsByCategory.length === 0) {
-			setOpenCategory(null);
-			return;
-		}
-
-		setOpenCategory((current) => {
-			if (
-				current &&
-				appsByCategory.some((group) => group.category === current)
-			) {
-				return current;
-			}
-
-			return appsByCategory[0]?.category ?? null;
-		});
-	}, [appsByCategory]);
+	const appCenterApp = useMemo(
+		() => apps.find((app) => app.id === 'control') ?? null,
+		[apps],
+	);
 
 	async function loadTheme(): Promise<void> {
 		if (!canReadTheme) {
@@ -241,15 +206,32 @@ export function App(): JSX.Element {
 	}
 
 	function requestAppLaunch(appId: string): void {
+		const resolvedAppId = CONTROL_PANEL_ALIASES.has(appId) ? 'control' : appId;
 		setLaunchRequest({
-			appId,
+			appId: resolvedAppId,
 			token: Date.now(),
 		});
 	}
 
-	function toggleCategory(category: DiscoverableApp['category']): void {
-		setOpenCategory((current) => (current === category ? null : category));
+	async function refreshCurrentUser(): Promise<void> {
+		try {
+			const response = await apiGet<AuthResponse>('/api/auth/me');
+			if (!response.authenticated || !response.user) {
+				setUser(null);
+				setGrantedCapabilities([]);
+				setApps([]);
+				return;
+			}
+
+			setUser(response.user);
+			setGrantedCapabilities(response.grantedCapabilities);
+		} catch (error) {
+			setAuthError(
+				error instanceof Error ? error.message : 'Failed to refresh user session',
+			);
+		}
 	}
+
 
 	async function handleThemeChange(nextTokens: DesignTokens): Promise<void> {
 		setTokens(nextTokens);
@@ -295,77 +277,21 @@ export function App(): JSX.Element {
 							{user.displayName} ({user.role})
 						</p>
 					</div>
-					<div className='toolbar-center'>
-						<details className='applications-menu'>
-							<summary>Applications</summary>
-							<div className='applications-menu-panel'>
-								{appsLoading && (
-									<p className='applications-menu-empty'>
-										Loading applications...
-									</p>
-								)}
-								{appsError && (
-									<p className='applications-menu-empty error'>{appsError}</p>
-								)}
-								{!appsLoading && !appsError && appsByCategory.length === 0 && (
-									<p className='applications-menu-empty'>
-										No applications available.
-									</p>
-								)}
-								{appsByCategory.length > 0 && (
-									<ul className='applications-category-list'>
-										{appsByCategory.map((group) => {
-											const isOpen = openCategory === group.category;
-
-											return (
-												<li
-													key={group.category}
-													className={`applications-category${isOpen ? ' is-open' : ''}`}
-												>
-													<button
-														type='button'
-														className='applications-category-trigger'
-														onClick={() => toggleCategory(group.category)}
-														aria-expanded={isOpen}
-													>
-														<span>{group.label}</span>
-														<span className='applications-submenu-caret'>
-															▸
-														</span>
-													</button>
-													{isOpen && (
-														<ul className='applications-submenu-list'>
-															{group.apps.map((app) => (
-																<li key={app.id}>
-																	<button
-																		type='button'
-																		className='applications-menu-item'
-																		disabled={!app.canLaunch}
-																		onClick={() => requestAppLaunch(app.id)}
-																		title={
-																			app.canLaunch
-																				? `Open ${app.name}`
-																				: `Missing capabilities: ${app.missingCapabilities.join(', ')}`
-																		}
-																	>
-																		<span>{app.name}</span>
-																		{!app.canLaunch && (
-																			<small>Restricted</small>
-																		)}
-																	</button>
-																</li>
-															))}
-														</ul>
-													)}
-												</li>
-											);
-										})}
-									</ul>
-								)}
-							</div>
-						</details>
-					</div>
 					<div className='toolbar-actions'>
+						<button
+							type='button'
+							onClick={() => requestAppLaunch('control')}
+							disabled={!appCenterApp?.canLaunch}
+							title={
+								appCenterApp?.canLaunch
+									? 'Open Application Centre'
+									: appCenterApp
+										? `Missing capabilities: ${appCenterApp.missingCapabilities.join(', ')}`
+										: 'Application Centre is unavailable'
+							}
+						>
+							Application Centre
+						</button>
 						<ThemeSwitcher
 							onThemeChange={handleThemeChange}
 							canWriteTheme={canWriteTheme}
@@ -383,7 +309,8 @@ export function App(): JSX.Element {
 					currentTheme={tokens}
 					onThemeChange={handleThemeChange}
 					onAppsChanged={loadApps}
-					apps={apps}
+					onUserRefresh={refreshCurrentUser}
+					apps={visibleApps}
 					appsLoading={appsLoading}
 					appsError={appsError}
 					launchRequest={launchRequest}

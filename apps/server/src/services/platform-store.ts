@@ -1,6 +1,8 @@
 import
     {
         DesignTokens,
+		UserDesktopPreferences,
+		userDesktopPreferencesSchema,
         UserRole,
         designTokenSchema,
         userRoleSchema,
@@ -51,6 +53,12 @@ type PersistedAppCenterState = {
 	updatedAt: string;
 };
 
+type PersistedUserPreferences = {
+	id: string;
+	userId: string;
+	preferences: UserDesktopPreferences;
+};
+
 type PlatformState = {
 	users: PersistedUser[];
 	sessions: PersistedSession[];
@@ -60,6 +68,7 @@ type PlatformState = {
 		updatedBy: string | null;
 	};
 	appCenterStates: PersistedAppCenterState[];
+	userPreferences: PersistedUserPreferences[];
 	auditLogs: PersistedAudit[];
 };
 
@@ -97,6 +106,12 @@ const persistedAppCenterStateSchema = z.object({
 	updatedAt: z.string(),
 });
 
+const persistedUserPreferencesSchema = z.object({
+	id: z.string(),
+	userId: z.string(),
+	preferences: userDesktopPreferencesSchema,
+});
+
 const platformStateSchema = z.object({
 	users: z.array(persistedUserSchema),
 	sessions: z.array(persistedSessionSchema),
@@ -106,6 +121,7 @@ const platformStateSchema = z.object({
 		updatedBy: z.string().nullable(),
 	}),
 	appCenterStates: z.array(persistedAppCenterStateSchema).default([]),
+	userPreferences: z.array(persistedUserPreferencesSchema).default([]),
 	auditLogs: z.array(persistedAuditSchema),
 });
 
@@ -212,6 +228,7 @@ function buildSeedState(): PlatformState {
 			updatedBy: null,
 		},
 		appCenterStates: [],
+		userPreferences: [],
 		auditLogs: [],
 	};
 }
@@ -254,6 +271,51 @@ export class PlatformStore {
 
 	verifyUserPassword(user: PersistedUser, password: string): boolean {
 		return verifyPassword(password, user.passwordHash);
+	}
+
+	async updateUserProfile(input: {
+		userId: string;
+		displayName?: string;
+		username?: string;
+	}): Promise<{ id: string; username: string; displayName: string; role: Exclude<UserRole, 'guest'> }> {
+		const user = this.findUserById(input.userId);
+		if (!user) {
+			throw new Error('User not found');
+		}
+
+		if (input.username && input.username.toLowerCase() !== user.username.toLowerCase()) {
+			const existing = this.findUserByUsername(input.username);
+			if (existing && existing.id !== user.id) {
+				throw new Error('Username is already in use');
+			}
+			user.username = input.username;
+		}
+
+		if (typeof input.displayName === 'string') {
+			user.displayName = input.displayName;
+		}
+
+		await this.persist();
+
+		return {
+			id: user.id,
+			username: user.username,
+			displayName: user.displayName,
+			role: user.role,
+		};
+	}
+
+	async updateUserPassword(input: {
+		userId: string;
+		newPassword: string;
+	}): Promise<void> {
+		const user = this.findUserById(input.userId);
+		if (!user) {
+			throw new Error('User not found');
+		}
+
+		user.passwordHash = hashPassword(input.newPassword);
+		await this.persist();
 	}
 
 	async createSession(userId: string): Promise<PersistedSession> {
@@ -401,6 +463,40 @@ export class PlatformStore {
 			userId: input.userId,
 			disabledAppIds: nextDisabled,
 			updatedAt: new Date().toISOString(),
+		});
+		await this.persist();
+	}
+
+	getUserPreferences(userId: string): UserDesktopPreferences | undefined {
+		const entry = this.state.userPreferences.find(
+			(current) => current.userId === userId,
+		);
+		if (!entry) {
+			return undefined;
+		}
+
+		return entry.preferences;
+	}
+
+	async setUserPreferences(input: {
+		userId: string;
+		preferences: UserDesktopPreferences;
+	}): Promise<void> {
+		const parsedPreferences = userDesktopPreferencesSchema.parse(input.preferences);
+		const existing = this.state.userPreferences.find(
+			(current) => current.userId === input.userId,
+		);
+
+		if (existing) {
+			existing.preferences = parsedPreferences;
+			await this.persist();
+			return;
+		}
+
+		this.state.userPreferences.push({
+			id: randomUUID(),
+			userId: input.userId,
+			preferences: parsedPreferences,
 		});
 		await this.persist();
 	}

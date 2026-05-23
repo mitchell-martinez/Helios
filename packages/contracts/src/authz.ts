@@ -25,6 +25,8 @@ const roleCapabilities: Record<UserRole, AppCapability[]> = {
 		'admin.groups',
 		'theme.read',
 		'theme.write',
+		'desktop.read',
+		'desktop.write',
 		'bus.publish',
 		'bus.subscribe',
 	],
@@ -34,10 +36,18 @@ const roleCapabilities: Record<UserRole, AppCapability[]> = {
 		'mail.read',
 		'mail.send',
 		'theme.read',
+		'desktop.read',
+		'desktop.write',
 		'bus.publish',
 		'bus.subscribe',
 	],
-	viewer: ['filesystem.read', 'theme.read', 'bus.subscribe'],
+	viewer: [
+		'filesystem.read',
+		'theme.read',
+		'desktop.read',
+		'desktop.write',
+		'bus.subscribe',
+	],
 	guest: [],
 };
 

@@ -3,7 +3,7 @@
     {
       "id": "e0c0ae79-11f3-4885-be07-b12658d9b837",
       "username": "owner",
-      "displayName": "Owner",
+      "displayName": "Mitch",
       "role": "owner",
       "passwordHash": "scrypt$8ab9c1fd90ad6977d7906e5966f1e251$6be5168332467043b39d88e9cb5af51f06f16e8451a8dd7e97f3d5a5064625046f05aaa973c0aaa77d55c167213183d8875522d242dda735b3da7b192a10e95f",
       "createdAt": "2026-05-10T10:05:18.722Z"
@@ -35,35 +35,35 @@
   ],
   "sessions": [
     {
-      "id": "f0a9d626-8d4c-444f-867d-05b4531777a0",
+      "id": "7e8fe20a-6283-473e-a0c2-612a97337360",
       "userId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
-      "createdAt": "2026-05-17T12:25:03.279Z",
-      "lastSeenAt": "2026-05-17T13:14:34.876Z",
-      "expiresAt": "2026-05-17T20:25:03.279Z"
+      "createdAt": "2026-05-23T01:59:29.578Z",
+      "lastSeenAt": "2026-05-23T03:30:28.996Z",
+      "expiresAt": "2026-05-23T09:59:29.578Z"
     }
   ],
   "theme": {
     "tokens": {
       "schemaVersion": "1.0.0",
-      "themeId": "onyx-light",
+      "themeId": "onyx-dark",
       "colors": {
         "surface": {
-          "base": "#f7f8fa",
-          "muted": "#eceff3",
-          "subtle": "#dde3ea",
-          "contrast": "#121417"
+          "base": "#101318",
+          "muted": "#181d25",
+          "subtle": "#242b35",
+          "contrast": "#f5f7fa"
         },
         "text": {
-          "base": "#121417",
-          "muted": "#2e3743",
-          "subtle": "#5f6b7a",
-          "contrast": "#ffffff"
+          "base": "#f5f7fa",
+          "muted": "#c8d0db",
+          "subtle": "#9ca7b8",
+          "contrast": "#0d1218"
         },
         "accent": {
-          "base": "#ffffff",
-          "muted": "#f2f2f2",
-          "subtle": "#e4e4e4",
-          "contrast": "#111111"
+          "base": "#000000",
+          "muted": "#0d0d0d",
+          "subtle": "#1f1f1f",
+          "contrast": "#ffffff"
         },
         "danger": {
           "base": "#c0392b",
@@ -96,8 +96,8 @@
           "contrast": "#d7dee6"
         },
         "focus": {
-          "base": "#111111",
-          "ring": "rgba(0, 0, 0, 0.22)"
+          "base": "#ffffff",
+          "ring": "rgba(255, 255, 255, 0.28)"
         }
       },
       "typography": {
@@ -162,10 +162,47 @@
       },
       "appExtensions": {}
     },
-    "updatedAt": "2026-05-17T12:31:39.452Z",
+    "updatedAt": "2026-05-23T03:13:51.719Z",
     "updatedBy": "e0c0ae79-11f3-4885-be07-b12658d9b837"
   },
   "appCenterStates": [],
+  "userPreferences": [
+    {
+      "id": "b23c3668-ef40-4cb7-9679-d94bab094b9b",
+      "userId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "preferences": {
+        "shortcuts": [
+          {
+            "id": "app-calculator",
+            "kind": "app",
+            "label": "Calculator",
+            "position": {
+              "x": 576,
+              "y": 318
+            },
+            "appId": "calculator"
+          },
+          {
+            "id": "app-calendar",
+            "kind": "app",
+            "label": "Calendar",
+            "position": {
+              "x": 12,
+              "y": 216
+            },
+            "appId": "calendar"
+          }
+        ],
+        "widgets": [],
+        "wallpaper": {
+          "source": "builtin",
+          "value": "aurora-slate",
+          "mode": "fill"
+        },
+        "updatedAt": "2026-05-23T03:22:32.495Z"
+      }
+    }
+  ],
   "auditLogs": [
     {
       "id": "6f500671-747f-4fef-aca3-f1f8abcde3a2",
@@ -614,6 +651,609 @@
       "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
       "metadata": {
         "themeId": "onyx-light"
+      }
+    },
+    {
+      "id": "0e3f138f-cda2-4e41-8e4c-d21edb1ee893",
+      "createdAt": "2026-05-23T01:57:21.640Z",
+      "requestId": "req-6",
+      "action": "auth.login",
+      "status": "failure",
+      "actorUserId": null,
+      "metadata": {
+        "username": "ownerowner"
+      }
+    },
+    {
+      "id": "fd6f4b27-799d-4cac-9390-e0d9b96b0b90",
+      "createdAt": "2026-05-23T01:57:26.762Z",
+      "requestId": "req-8",
+      "action": "auth.login",
+      "status": "failure",
+      "actorUserId": "3ebf8ee5-f3f7-4ecf-9d3f-4da64a2e4650",
+      "metadata": {
+        "username": "admin"
+      }
+    },
+    {
+      "id": "6ce6e7a2-35b2-4206-9506-84bd2fa58616",
+      "createdAt": "2026-05-23T01:57:30.735Z",
+      "requestId": "req-9",
+      "action": "auth.login",
+      "status": "failure",
+      "actorUserId": "3ebf8ee5-f3f7-4ecf-9d3f-4da64a2e4650",
+      "metadata": {
+        "username": "admin"
+      }
+    },
+    {
+      "id": "51d16fa6-5da7-4bb4-82c1-bbbd6436d220",
+      "createdAt": "2026-05-23T01:57:31.636Z",
+      "requestId": "req-a",
+      "action": "auth.login",
+      "status": "failure",
+      "actorUserId": "3ebf8ee5-f3f7-4ecf-9d3f-4da64a2e4650",
+      "metadata": {
+        "username": "admin"
+      }
+    },
+    {
+      "id": "ea48cd22-174f-4691-b1c0-a6441c21e274",
+      "createdAt": "2026-05-23T01:57:31.888Z",
+      "requestId": "req-c",
+      "action": "auth.login",
+      "status": "failure",
+      "actorUserId": "3ebf8ee5-f3f7-4ecf-9d3f-4da64a2e4650",
+      "metadata": {
+        "username": "admin"
+      }
+    },
+    {
+      "id": "4f855455-ade5-485b-aa88-1b13de0d0a6b",
+      "createdAt": "2026-05-23T01:57:59.412Z",
+      "requestId": "req-e",
+      "action": "auth.login",
+      "status": "failure",
+      "actorUserId": "3ebf8ee5-f3f7-4ecf-9d3f-4da64a2e4650",
+      "metadata": {
+        "username": "admin"
+      }
+    },
+    {
+      "id": "5a3c60e4-1db3-4329-b1e7-2a8104dc6656",
+      "createdAt": "2026-05-23T01:58:01.629Z",
+      "requestId": "req-f",
+      "action": "auth.login",
+      "status": "failure",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "username": "owner"
+      }
+    },
+    {
+      "id": "1b60d423-5dfa-4bc7-a28a-287f6265d1f6",
+      "createdAt": "2026-05-23T01:59:29.579Z",
+      "requestId": "req-h",
+      "action": "auth.login",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "username": "owner"
+      }
+    },
+    {
+      "id": "c0c9da6d-ec83-40b2-9549-a97114ca2ab0",
+      "createdAt": "2026-05-23T02:20:46.363Z",
+      "requestId": "req-h",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "themeId": "onyx-dark"
+      }
+    },
+    {
+      "id": "1bd70e74-4336-4667-8a14-0185cfcbf652",
+      "createdAt": "2026-05-23T02:44:36.219Z",
+      "requestId": "req-4y",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "shortcutCount": 1,
+        "widgetCount": 0,
+        "hasWallpaper": false
+      }
+    },
+    {
+      "id": "603cb674-85d0-4cd4-8c14-262e627d6478",
+      "createdAt": "2026-05-23T02:44:37.402Z",
+      "requestId": "req-4z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "shortcutCount": 1,
+        "widgetCount": 0,
+        "hasWallpaper": false
+      }
+    },
+    {
+      "id": "03481b91-46bd-45b6-a77a-71ed1b0341de",
+      "createdAt": "2026-05-23T02:44:38.646Z",
+      "requestId": "req-50",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "shortcutCount": 1,
+        "widgetCount": 0,
+        "hasWallpaper": false
+      }
+    },
+    {
+      "id": "530c429f-6832-44a1-afd7-f00d39d091d8",
+      "createdAt": "2026-05-23T02:44:39.450Z",
+      "requestId": "req-51",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "shortcutCount": 1,
+        "widgetCount": 0,
+        "hasWallpaper": false
+      }
+    },
+    {
+      "id": "6c95ff08-38a9-49b0-9eb7-df7c35b664ab",
+      "createdAt": "2026-05-23T02:44:44.153Z",
+      "requestId": "req-5h",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "shortcutCount": 1,
+        "widgetCount": 0,
+        "hasWallpaper": false
+      }
+    },
+    {
+      "id": "65bbad4b-a670-4578-83d5-3b2319bb6843",
+      "createdAt": "2026-05-23T02:44:45.185Z",
+      "requestId": "req-5i",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "shortcutCount": 1,
+        "widgetCount": 0,
+        "hasWallpaper": false
+      }
+    },
+    {
+      "id": "3db86b5b-84ad-4571-8cfc-65afeb11de14",
+      "createdAt": "2026-05-23T02:44:46.833Z",
+      "requestId": "req-5j",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "shortcutCount": 1,
+        "widgetCount": 0,
+        "hasWallpaper": false
+      }
+    },
+    {
+      "id": "5102bc66-1bf7-4fa7-9dde-e3529f69ecfd",
+      "createdAt": "2026-05-23T02:57:12.129Z",
+      "requestId": "req-7v",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "shortcutCount": 1,
+        "widgetCount": 0,
+        "hasWallpaper": false
+      }
+    },
+    {
+      "id": "8b5fdc8b-1c8e-492d-abb6-7084f55844f5",
+      "createdAt": "2026-05-23T02:57:13.312Z",
+      "requestId": "req-7w",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "shortcutCount": 1,
+        "widgetCount": 0,
+        "hasWallpaper": false
+      }
+    },
+    {
+      "id": "dab6bda3-2ec3-474a-84cf-8280aa54ce85",
+      "createdAt": "2026-05-23T02:59:21.081Z",
+      "requestId": "req-8j",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "shortcutCount": 1,
+        "widgetCount": 0,
+        "hasWallpaper": false
+      }
+    },
+    {
+      "id": "d7d9da38-c4c3-4b8f-a4fa-aaad9e35caf9",
+      "createdAt": "2026-05-23T03:01:34.748Z",
+      "requestId": "req-9o",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": false
+      }
+    },
+    {
+      "id": "8cddb9c6-16c7-4364-ba6f-70ffb82d94dd",
+      "createdAt": "2026-05-23T03:01:36.784Z",
+      "requestId": "req-9p",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "shortcutCount": 3,
+        "widgetCount": 0,
+        "hasWallpaper": false
+      }
+    },
+    {
+      "id": "9311224c-6b3c-429b-8349-daa6c1c27ed6",
+      "createdAt": "2026-05-23T03:02:19.351Z",
+      "requestId": "req-9r",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "shortcutCount": 3,
+        "widgetCount": 0,
+        "hasWallpaper": false
+      }
+    },
+    {
+      "id": "c9ab2386-c4da-47c6-b17f-1a1092c6cf03",
+      "createdAt": "2026-05-23T03:09:23.087Z",
+      "requestId": "req-2a",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "shortcutCount": 3,
+        "widgetCount": 0,
+        "hasWallpaper": false
+      }
+    },
+    {
+      "id": "9986410b-a08c-45e9-995b-6bb82e4fac3a",
+      "createdAt": "2026-05-23T03:09:24.567Z",
+      "requestId": "req-2b",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "shortcutCount": 3,
+        "widgetCount": 0,
+        "hasWallpaper": false
+      }
+    },
+    {
+      "id": "13a78408-88c8-49e8-a8e5-b0bf688946bf",
+      "createdAt": "2026-05-23T03:09:26.111Z",
+      "requestId": "req-2c",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "shortcutCount": 3,
+        "widgetCount": 0,
+        "hasWallpaper": false
+      }
+    },
+    {
+      "id": "485e8f55-87a8-4d92-b29a-c52beed41a4a",
+      "createdAt": "2026-05-23T03:09:27.404Z",
+      "requestId": "req-2d",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "shortcutCount": 3,
+        "widgetCount": 0,
+        "hasWallpaper": false
+      }
+    },
+    {
+      "id": "77791649-cb23-4009-b1bf-422d3d6c3929",
+      "createdAt": "2026-05-23T03:09:28.473Z",
+      "requestId": "req-2f",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "shortcutCount": 3,
+        "widgetCount": 0,
+        "hasWallpaper": false
+      }
+    },
+    {
+      "id": "8afa848e-704f-48ea-8a33-727110f369d3",
+      "createdAt": "2026-05-23T03:09:46.835Z",
+      "requestId": "req-32",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": false
+      }
+    },
+    {
+      "id": "cad153d8-5d6a-417f-a647-b96330030c3d",
+      "createdAt": "2026-05-23T03:11:49.538Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-m",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": false
+      }
+    },
+    {
+      "id": "5583400e-44e6-44f5-8339-7f504fcba0a0",
+      "createdAt": "2026-05-23T03:13:24.974Z",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-r",
+      "metadata": {
+        "themeId": "onyx-light"
+      }
+    },
+    {
+      "id": "17929bdd-63f1-4d25-90b6-342c2f00eaa6",
+      "createdAt": "2026-05-23T03:13:26.029Z",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-s",
+      "metadata": {
+        "themeId": "onyx-dark"
+      }
+    },
+    {
+      "id": "935965df-ac7e-4bcd-ad67-20a01994e5d0",
+      "createdAt": "2026-05-23T03:13:26.892Z",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-t",
+      "metadata": {
+        "themeId": "onyx-light"
+      }
+    },
+    {
+      "id": "79a8d5b1-591d-4ca8-a126-5ed95828d11b",
+      "createdAt": "2026-05-23T03:13:27.595Z",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-u",
+      "metadata": {
+        "themeId": "onyx-dark"
+      }
+    },
+    {
+      "id": "dbcbe434-bc65-4e67-8c80-d264c977401f",
+      "createdAt": "2026-05-23T03:13:28.747Z",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-v",
+      "metadata": {
+        "themeId": "onyx-light"
+      }
+    },
+    {
+      "id": "be6ce59f-b0ed-4831-aa35-cc7990717419",
+      "createdAt": "2026-05-23T03:13:29.992Z",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-x",
+      "metadata": {
+        "themeId": "onyx-dark"
+      }
+    },
+    {
+      "id": "b0f69bca-5318-4916-a955-462746fa9f0b",
+      "createdAt": "2026-05-23T03:13:31.204Z",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-y",
+      "metadata": {
+        "themeId": "onyx-light"
+      }
+    },
+    {
+      "id": "d1370e19-21c2-4aa5-8b39-09ecf9fdbd17",
+      "createdAt": "2026-05-23T03:13:35.957Z",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-10",
+      "metadata": {
+        "themeId": "onyx-dark"
+      }
+    },
+    {
+      "id": "4d8ff088-be16-4aa1-9d95-cdbc14eadd29",
+      "createdAt": "2026-05-23T03:13:37.117Z",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-11",
+      "metadata": {
+        "themeId": "onyx-light"
+      }
+    },
+    {
+      "id": "d0c72f60-9f65-4a8b-9bf9-aaac4475d3e8",
+      "createdAt": "2026-05-23T03:13:44.239Z",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-13",
+      "metadata": {
+        "themeId": "onyx-dark"
+      }
+    },
+    {
+      "id": "c2bcd8f7-874b-440b-bddd-9d0b5eb2ed3b",
+      "createdAt": "2026-05-23T03:13:45.325Z",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-14",
+      "metadata": {
+        "themeId": "onyx-light"
+      }
+    },
+    {
+      "id": "8a4e6261-cec3-4820-9e83-c56b48cb0999",
+      "createdAt": "2026-05-23T03:13:46.101Z",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-15",
+      "metadata": {
+        "themeId": "onyx-dark"
+      }
+    },
+    {
+      "id": "c45eccc6-e67a-400b-a27b-daf5b1426ea6",
+      "createdAt": "2026-05-23T03:13:46.917Z",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-16",
+      "metadata": {
+        "themeId": "onyx-light"
+      }
+    },
+    {
+      "id": "bc643fda-1fa9-426c-9444-21d0f607d4d6",
+      "createdAt": "2026-05-23T03:13:51.730Z",
+      "action": "theme.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-1c",
+      "metadata": {
+        "themeId": "onyx-dark"
+      }
+    },
+    {
+      "id": "bfb9ba66-cf71-4818-b22e-8f2d7754398f",
+      "createdAt": "2026-05-23T03:14:58.407Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-1e",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true
+      }
+    },
+    {
+      "id": "e2f4418e-20c0-4a2f-9d14-5a8d183be236",
+      "createdAt": "2026-05-23T03:15:00.756Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-1h",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true
+      }
+    },
+    {
+      "id": "81ba8854-43c2-4183-9c1e-bc33bcd27d75",
+      "createdAt": "2026-05-23T03:15:14.135Z",
+      "action": "auth.profile.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-1k",
+      "metadata": {
+        "displayName": "Mitch",
+        "username": "owner"
+      }
+    },
+    {
+      "id": "8f3e20bf-f5df-4f40-837b-657e5551e924",
+      "createdAt": "2026-05-23T03:22:06.680Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-33",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true
+      }
+    },
+    {
+      "id": "c9497abd-ace5-4404-a616-90bf985da549",
+      "createdAt": "2026-05-23T03:22:26.223Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-3b",
+      "metadata": {
+        "shortcutCount": 3,
+        "widgetCount": 0,
+        "hasWallpaper": true
+      }
+    },
+    {
+      "id": "a7630899-249b-4b15-8d34-25518419fbbe",
+      "createdAt": "2026-05-23T03:22:28.560Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-3c",
+      "metadata": {
+        "shortcutCount": 3,
+        "widgetCount": 0,
+        "hasWallpaper": true
+      }
+    },
+    {
+      "id": "cf5c55d1-8174-4960-bac1-e544436be9e6",
+      "createdAt": "2026-05-23T03:22:32.496Z",
+      "action": "desktop.preferences.update",
+      "status": "success",
+      "actorUserId": "e0c0ae79-11f3-4885-be07-b12658d9b837",
+      "requestId": "req-3e",
+      "metadata": {
+        "shortcutCount": 2,
+        "widgetCount": 0,
+        "hasWallpaper": true
       }
     }
   ]

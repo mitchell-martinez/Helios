@@ -13,6 +13,8 @@ export const capabilitySchema = z.enum([
 	'admin.groups',
 	'theme.read',
 	'theme.write',
+	'desktop.read',
+	'desktop.write',
 	'bus.publish',
 	'bus.subscribe',
 ]);

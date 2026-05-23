@@ -7,6 +7,7 @@ import { registerFileRoutes } from './routes/files';
 import { registerSystemRoutes } from './routes/system';
 import { registerTerminalRoutes } from './routes/terminal';
 import { registerThemeRoutes } from './routes/theme';
+import { registerUserPreferencesRoutes } from './routes/user-preferences';
 
 export async function createServerApp(
 	options: FastifyServerOptions = {},
@@ -25,6 +26,7 @@ export async function createServerApp(
 	await registerSystemRoutes(app);
 	await registerTerminalRoutes(app);
 	await registerThemeRoutes(app);
+	await registerUserPreferencesRoutes(app);
 
 	return app;
 }

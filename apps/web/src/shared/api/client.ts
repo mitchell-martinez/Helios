@@ -58,6 +58,16 @@ export async function apiPut<TResponse, TPayload = unknown>(
 	});
 }
 
+export async function apiPatch<TResponse, TPayload = unknown>(
+	path: string,
+	payload: TPayload,
+): Promise<TResponse> {
+	return apiRequest<TResponse>(path, {
+		method: 'PATCH',
+		body: JSON.stringify(payload),
+	});
+}
+
 export async function apiDelete<TResponse>(path: string): Promise<TResponse> {
 	return apiRequest<TResponse>(path, {
 		method: 'DELETE',

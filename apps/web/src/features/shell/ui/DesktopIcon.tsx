@@ -1,47 +1,31 @@
-import { DiscoverableApp } from '@helios/contracts';
-import { type KeyboardEvent, useRef } from 'react';
+import { type KeyboardEvent } from 'react';
 
 type DesktopIconProps = {
-	app: DiscoverableApp;
-	onLaunch: (app: DiscoverableApp) => void;
+	label: string;
+	glyph: string;
+	disabled?: boolean;
+	title: string;
+	onOpen: () => void;
 };
 
-const APP_GLYPHS: Record<string, string> = {
-	files: '📁',
-	control: '⚙',
-	calendar: '📅',
-	notes: '📝',
-	terminal: '⬛',
-	settings: '⚙',
-	editor: '✏️',
-	calculator: '🧮',
-	'design-system': '🎨',
-};
-
-function glyphFor(appId: string): string {
-	return APP_GLYPHS[appId] ?? appId[0]?.toUpperCase() ?? '?';
-}
-
-export function DesktopIcon({ app, onLaunch }: DesktopIconProps): JSX.Element {
-	const lastClickTime = useRef(0);
-
+export function DesktopIcon({
+	label,
+	glyph,
+	disabled = false,
+	title,
+	onOpen,
+}: DesktopIconProps): JSX.Element {
 	function handleClick(): void {
-		const now = Date.now();
-		if (now - lastClickTime.current < 400) {
-			if (app.canLaunch) {
-				onLaunch(app);
-			}
-			lastClickTime.current = 0;
-		} else {
-			lastClickTime.current = now;
+		if (!disabled) {
+			onOpen();
 		}
 	}
 
 	function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>): void {
 		if (event.key === 'Enter' || event.key === ' ') {
 			event.preventDefault();
-			if (app.canLaunch) {
-				onLaunch(app);
+			if (!disabled) {
+				onOpen();
 			}
 		}
 	}
@@ -49,20 +33,16 @@ export function DesktopIcon({ app, onLaunch }: DesktopIconProps): JSX.Element {
 	return (
 		<button
 			type='button'
-			className={`desktop-icon${app.canLaunch ? '' : ' desktop-icon--disabled'}`}
+			className={`desktop-icon${disabled ? ' desktop-icon--disabled' : ''}`}
 			onClick={handleClick}
 			onKeyDown={handleKeyDown}
-			title={
-				app.canLaunch
-					? `Double-click to open ${app.name}`
-					: `Missing capabilities: ${app.missingCapabilities.join(', ')}`
-			}
-			aria-label={app.name}
+			title={title}
+			aria-label={label}
 		>
 			<span className='desktop-icon-glyph' aria-hidden='true'>
-				{glyphFor(app.id)}
+				{glyph}
 			</span>
-			<span className='desktop-icon-label'>{app.name}</span>
+			<span className='desktop-icon-label'>{label}</span>
 		</button>
 	);
 }

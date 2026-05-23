@@ -19,6 +19,13 @@ type FileContentResponse = {
 	content: string;
 };
 
+type FileBlobResponse = {
+	path: string;
+	contentBase64: string;
+	mimeType: string;
+	sizeBytes: number;
+};
+
 type PathOperationResponse = {
 	path: string;
 };
@@ -29,6 +36,7 @@ type FilesAppPanelProps = {
 };
 
 type EntryKind = VfsEntry['kind'];
+type SortKey = 'name' | 'modifiedAt' | 'size' | 'kind';
 
 function isImagePath(path: string): boolean {
 	return /\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(path);
@@ -107,20 +115,79 @@ function pathContains(basePath: string, targetPath: string): boolean {
 	return targetPath.startsWith(`${basePath}/`);
 }
 
+function formatSize(size: number): string {
+	if (!Number.isFinite(size) || size <= 0) {
+		return '--';
+	}
+
+	const units = ['B', 'KB', 'MB', 'GB'];
+	let value = size;
+	let unitIndex = 0;
+	while (value >= 1024 && unitIndex < units.length - 1) {
+		value /= 1024;
+		unitIndex += 1;
+	}
+
+	return `${value >= 10 || unitIndex === 0 ? value.toFixed(0) : value.toFixed(1)} ${units[unitIndex]}`;
+}
+
+function formatModified(value: string): string {
+	if (!value) {
+		return '--';
+	}
+
+	const parsed = new Date(value);
+	if (Number.isNaN(parsed.getTime())) {
+		return value;
+	}
+
+	return parsed.toLocaleString();
+}
+
 export function FilesAppPanel({ onOpenInEditor, onOpenInImageEditor }: FilesAppPanelProps): JSX.Element {
 	const panelRef = useRef<HTMLDivElement | null>(null);
 	const [currentPath, setCurrentPath] = useState<string>('/');
+	const [pathInput, setPathInput] = useState<string>('/');
 	const [entries, setEntries] = useState<VfsEntry[]>([]);
+	const [selectedPath, setSelectedPath] = useState<string | null>(null);
 	const [selectedFilePath, setSelectedFilePath] = useState<string | null>(null);
 	const [fileContent, setFileContent] = useState<string>('');
+	const [imagePreviewDataUrl, setImagePreviewDataUrl] = useState<string | null>(null);
 	const [status, setStatus] = useState<string>('');
 	const [error, setError] = useState<string | null>(null);
 	const [loading, setLoading] = useState<boolean>(false);
+	const [sortKey, setSortKey] = useState<SortKey>('name');
+	const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
 
 	const selectedEntry = useMemo(
-		() => entries.find((entry) => entry.path === selectedFilePath) ?? null,
-		[entries, selectedFilePath],
+		() => entries.find((entry) => entry.path === selectedPath) ?? null,
+		[entries, selectedPath],
 	);
+
+	const sortedEntries = useMemo(() => {
+		const list = [...entries];
+		list.sort((left, right) => {
+			if (left.kind !== right.kind) {
+				return left.kind === 'directory' ? -1 : 1;
+			}
+
+			let compareValue = 0;
+			if (sortKey === 'name') {
+				compareValue = left.name.localeCompare(right.name);
+			} else if (sortKey === 'modifiedAt') {
+				compareValue = left.modifiedAt.localeCompare(right.modifiedAt);
+			} else if (sortKey === 'size') {
+				compareValue = left.size - right.size;
+			} else {
+				compareValue = left.kind.localeCompare(right.kind);
+			}
+
+			return sortDirection === 'asc' ? compareValue : -compareValue;
+		});
+
+		return list;
+	}, [entries, sortDirection, sortKey]);
+
 	const selectedFileIsImage = selectedFilePath ? isImagePath(selectedFilePath) : false;
 
 	async function loadDirectory(path: string): Promise<void> {
@@ -133,7 +200,13 @@ export function FilesAppPanel({ onOpenInEditor, onOpenInImageEditor }: FilesAppP
 				`/api/files?path=${encodeURIComponent(path)}`,
 			);
 			setCurrentPath(directory.path || '/');
+			setPathInput(directory.path || '/');
 			setEntries(directory.entries);
+			setSelectedPath((previousSelected) =>
+				directory.entries.some((entry) => entry.path === previousSelected)
+					? previousSelected
+					: null,
+			);
 		} catch (requestError) {
 			const message =
 				requestError instanceof Error ? requestError.message : 'Could not open this folder';
@@ -148,16 +221,40 @@ export function FilesAppPanel({ onOpenInEditor, onOpenInImageEditor }: FilesAppP
 	}, []);
 
 	async function openEntryFile(path: string): Promise<void> {
+		setSelectedPath(path);
 		setSelectedFilePath(path);
 
 		if (isImagePath(path)) {
-			setFileContent('');
-			setStatus(`Selected image ${path}. Open it in Image Editor.`);
-			setError(null);
+			await openImagePreview(path);
 			return;
 		}
 
 		await openFile(path);
+	}
+
+	async function openImagePreview(path: string): Promise<void> {
+		setLoading(true);
+		setError(null);
+		setStatus('');
+		try {
+			const image = await apiGet<FileBlobResponse>(
+				`/api/files/blob?path=${encodeURIComponent(path)}`,
+			);
+			setImagePreviewDataUrl(
+				`data:${image.mimeType};base64,${image.contentBase64}`,
+			);
+			setFileContent('');
+			setStatus(`Previewing image ${path}`);
+		} catch (requestError) {
+			setError(
+				requestError instanceof Error
+					? requestError.message
+					: 'Could not load image preview',
+			);
+			setImagePreviewDataUrl(null);
+		} finally {
+			setLoading(false);
+		}
 	}
 
 	async function openFile(path: string): Promise<void> {
@@ -170,6 +267,7 @@ export function FilesAppPanel({ onOpenInEditor, onOpenInImageEditor }: FilesAppP
 			);
 			setSelectedFilePath(content.path);
 			setFileContent(content.content);
+			setImagePreviewDataUrl(null);
 			setStatus(`Opened ${content.path}`);
 		} catch (requestError) {
 			setError(
@@ -217,6 +315,7 @@ export function FilesAppPanel({ onOpenInEditor, onOpenInImageEditor }: FilesAppP
 				},
 			);
 			setSelectedFilePath(targetPath);
+			setSelectedPath(targetPath);
 			setFileContent('');
 			setStatus(`Created file: ${targetPath}`);
 			await loadDirectory(currentPath);
@@ -251,6 +350,7 @@ export function FilesAppPanel({ onOpenInEditor, onOpenInImageEditor }: FilesAppP
 
 			const priorSelected = selectedFilePath;
 			await loadDirectory(parentPath(moved.path));
+			setSelectedPath(moved.path);
 
 			if (priorSelected && pathContains(input.sourcePath, priorSelected)) {
 				if (input.kind === 'file') {
@@ -411,6 +511,7 @@ export function FilesAppPanel({ onOpenInEditor, onOpenInImageEditor }: FilesAppP
 			if (selectedFilePath && pathContains(path, selectedFilePath)) {
 				setSelectedFilePath(null);
 				setFileContent('');
+				setImagePreviewDataUrl(null);
 			}
 			setStatus(`Removed ${path}`);
 			await loadDirectory(currentPath);
@@ -477,31 +578,33 @@ export function FilesAppPanel({ onOpenInEditor, onOpenInImageEditor }: FilesAppP
 				return;
 			}
 
-			if (!selectedFilePath || isEditableTarget(event.target)) {
+			if (!selectedPath || isEditableTarget(event.target)) {
 				return;
 			}
 
 			if (event.key === 'F2') {
 				event.preventDefault();
-				void handleRenameSelectedPath();
+				if (selectedEntry) {
+					void handleRenamePath(selectedEntry.path, selectedEntry.kind);
+				}
 				return;
 			}
 
-			if (hasModifier && event.shiftKey && key === 'c') {
+			if (hasModifier && event.shiftKey && key === 'c' && selectedEntry) {
 				event.preventDefault();
-				void handleCopySelectedPath();
+				void handleCopyPath(selectedEntry.path, selectedEntry.kind);
 				return;
 			}
 
-			if (hasModifier && event.shiftKey && key === 'm') {
+			if (hasModifier && event.shiftKey && key === 'm' && selectedEntry) {
 				event.preventDefault();
-				void handleMoveSelectedPath();
+				void handleMovePath(selectedEntry.path, selectedEntry.kind);
 				return;
 			}
 
 			if (event.key === 'Delete') {
 				event.preventDefault();
-				void handleDeletePath(selectedFilePath);
+				void handleDeletePath(selectedPath);
 			}
 		}
 
@@ -509,7 +612,38 @@ export function FilesAppPanel({ onOpenInEditor, onOpenInImageEditor }: FilesAppP
 		return () => {
 			window.removeEventListener('keydown', handlePanelShortcuts);
 		};
-	}, [selectedFilePath, selectedFileIsImage, currentPath, fileContent]);
+	}, [selectedEntry, selectedFilePath, selectedFileIsImage, selectedPath]);
+
+	function breadcrumbs(path: string): Array<{ label: string; path: string }> {
+		if (path === '/' || path.trim() === '') {
+			return [{ label: 'This PC', path: '/' }];
+		}
+
+		const segments = path.split('/').filter(Boolean);
+		const result: Array<{ label: string; path: string }> = [
+			{ label: 'This PC', path: '/' },
+		];
+		let running = '';
+		for (const segment of segments) {
+			running = `${running}/${segment}`;
+			result.push({
+				label: segment,
+				path: running,
+			});
+		}
+
+		return result;
+	}
+
+	function handleSort(nextSortKey: SortKey): void {
+		if (sortKey === nextSortKey) {
+			setSortDirection((direction) => (direction === 'asc' ? 'desc' : 'asc'));
+			return;
+		}
+
+		setSortKey(nextSortKey);
+		setSortDirection('asc');
+	}
 
 	function handleOpenInEditor(path: string): void {
 		onOpenInEditor?.(path);
@@ -523,11 +657,10 @@ export function FilesAppPanel({ onOpenInEditor, onOpenInImageEditor }: FilesAppP
 
 	return (
 		<div className='files-panel' ref={panelRef}>
-			<div className='files-toolbar'>
-				<strong>{currentPath}</strong>
-				<div className='files-toolbar-actions'>
+			<div className='files-explorer-header'>
+				<div className='files-command-bar'>
 					<button type='button' onClick={() => void loadDirectory(parentPath(currentPath))}>
-						Back
+						Up
 					</button>
 					<button type='button' onClick={() => void loadDirectory(currentPath)}>
 						Refresh
@@ -536,101 +669,195 @@ export function FilesAppPanel({ onOpenInEditor, onOpenInImageEditor }: FilesAppP
 						New Folder
 					</button>
 					<button type='button' onClick={() => void handleCreateFile()}>
-						New Document
+						New File
 					</button>
 					<button type='button' onClick={() => void handleTouchPath()}>
 						Touch
 					</button>
+					{selectedEntry && (
+						<>
+							<button
+								type='button'
+								onClick={() => void handleRenamePath(selectedEntry.path, selectedEntry.kind)}
+							>
+								Rename
+							</button>
+							<button
+								type='button'
+								onClick={() => void handleCopyPath(selectedEntry.path, selectedEntry.kind)}
+							>
+								Copy
+							</button>
+							<button
+								type='button'
+								onClick={() => void handleMovePath(selectedEntry.path, selectedEntry.kind)}
+							>
+								Move
+							</button>
+							<button
+								type='button'
+								onClick={() => void handleDeletePath(selectedEntry.path)}
+							>
+								Delete
+							</button>
+						</>
+					)}
+				</div>
+				<div className='files-address-row'>
+					<div className='files-breadcrumbs'>
+						{breadcrumbs(currentPath).map((crumb) => (
+							<button
+								type='button'
+								key={crumb.path}
+								onClick={() => {
+									void loadDirectory(crumb.path);
+								}}
+							>
+								{crumb.label}
+							</button>
+						))}
+					</div>
+					<form
+						className='files-path-form'
+						onSubmit={(event) => {
+							event.preventDefault();
+							void loadDirectory(resolvePathInput(currentPath, pathInput));
+						}}
+					>
+						<input
+							type='text'
+							value={pathInput}
+							onChange={(event) => setPathInput(event.target.value)}
+							aria-label='Address'
+						/>
+						<button type='submit'>Go</button>
+					</form>
 				</div>
 			</div>
+
 			<p className='files-shortcuts-hint'>
 				Shortcuts: Ctrl/Cmd+S save, Ctrl/Cmd+Shift+T touch, F2 rename, Ctrl/Cmd+Shift+C copy, Ctrl/Cmd+Shift+M move, Delete remove.
 			</p>
-			<div className='files-layout'>
-				<div className='files-list'>
-					{loading && <p>Loading...</p>}
-					{error && <p className='error'>{error}</p>}
-					{status && <p>{status}</p>}
-					<ul>
-						{entries.map((entry) => (
-							<li key={entry.path}>
-								<button
-									type='button'
-									onClick={() => {
-										if (entry.kind === 'directory') {
-											void loadDirectory(entry.path);
-											return;
-										}
 
-										void openEntryFile(entry.path);
-									}}
-								>
-									{entry.kind === 'directory' ? `📁 ${entry.name}` : `📄 ${entry.name}`}
-								</button>
-								<div className='files-entry-actions'>
-									{entry.kind === 'file' && isImagePath(entry.path) && onOpenInImageEditor && (
-										<button
-											type='button'
-											onClick={() => handleOpenInImageEditor(entry.path)}
-										>
-											Image
-										</button>
-									)}
-									{entry.kind === 'file' && !isImagePath(entry.path) && onOpenInEditor && (
-										<button
-											type='button'
-											onClick={() => handleOpenInEditor(entry.path)}
-										>
-											Edit
-										</button>
-									)}
-									<button type='button' onClick={() => void handleRenamePath(entry.path, entry.kind)}>
-										Rename
-									</button>
-									<button type='button' onClick={() => void handleCopyPath(entry.path, entry.kind)}>
-										Copy
-									</button>
-									<button type='button' onClick={() => void handleMovePath(entry.path, entry.kind)}>
-										Move
-									</button>
-									<button type='button' onClick={() => void handleDeletePath(entry.path)}>
-										Delete
-									</button>
-								</div>
-							</li>
-						))}
-					</ul>
-				</div>
-				<div className='files-editor'>
-					<p>{selectedEntry ? `Now editing ${selectedEntry.path}` : 'Choose a file to begin editing'}</p>
-					{selectedFilePath && (
-						<div className='files-selection-actions'>
-							<button type='button' onClick={() => void handleRenameSelectedPath()}>
-								Rename
-							</button>
-							<button type='button' onClick={() => void handleCopySelectedPath()}>
-								Copy
-							</button>
-							<button type='button' onClick={() => void handleMoveSelectedPath()}>
-								Move
-							</button>
-						</div>
+			<div className='files-layout'>
+				<aside className='files-nav-pane'>
+					<h3>Navigation</h3>
+					<button type='button' onClick={() => void loadDirectory('/')}>
+						This PC
+					</button>
+					<button type='button' onClick={() => void loadDirectory(currentPath)}>
+						Current Folder
+					</button>
+					<button type='button' onClick={() => void loadDirectory(parentPath(currentPath))}>
+						Parent Folder
+					</button>
+					{selectedEntry && (
+						<>
+							<h4>Selected</h4>
+							<p>{selectedEntry.name}</p>
+							<p>{selectedEntry.kind === 'directory' ? 'Folder' : 'File'}</p>
+						</>
 					)}
-					{selectedFilePath && selectedFileIsImage && onOpenInImageEditor && (
-						<button type='button' onClick={() => handleOpenInImageEditor(selectedFilePath)}>
+				</aside>
+
+				<section className='files-content-pane'>
+					<div className='files-list'>
+						{loading && <p>Loading...</p>}
+						{error && <p className='error'>{error}</p>}
+						{status && <p>{status}</p>}
+						<table className='files-table'>
+							<thead>
+								<tr>
+									<th>
+										<button type='button' onClick={() => handleSort('name')}>
+											Name
+										</button>
+									</th>
+									<th>
+										<button type='button' onClick={() => handleSort('modifiedAt')}>
+											Date Modified
+										</button>
+									</th>
+									<th>
+										<button type='button' onClick={() => handleSort('kind')}>
+											Type
+										</button>
+									</th>
+									<th>
+										<button type='button' onClick={() => handleSort('size')}>
+											Size
+										</button>
+									</th>
+								</tr>
+							</thead>
+							<tbody>
+								{sortedEntries.map((entry) => {
+									const isSelected = selectedPath === entry.path;
+									return (
+										<tr
+											key={entry.path}
+											className={isSelected ? 'is-selected' : ''}
+												onClick={() => {
+													if (entry.kind === 'directory') {
+														setSelectedPath(entry.path);
+														setSelectedFilePath(null);
+														setFileContent('');
+														setImagePreviewDataUrl(null);
+														return;
+													}
+
+													void openEntryFile(entry.path);
+												}}
+											onDoubleClick={() => {
+												if (entry.kind === 'directory') {
+													void loadDirectory(entry.path);
+													return;
+												}
+												void openEntryFile(entry.path);
+											}}
+										>
+											<td>{entry.kind === 'directory' ? `📁 ${entry.name}` : `📄 ${entry.name}`}</td>
+											<td>{formatModified(entry.modifiedAt)}</td>
+											<td>{entry.kind === 'directory' ? 'File folder' : 'File'}</td>
+											<td>{entry.kind === 'directory' ? '--' : formatSize(entry.size)}</td>
+										</tr>
+									);
+								})}
+							</tbody>
+						</table>
+					</div>
+				</section>
+
+				<div className='files-editor'>
+					<p>
+						{selectedEntry
+							? `Selected: ${selectedEntry.path}`
+							: 'Select an item to view details or edit text files'}
+					</p>
+					{selectedEntry?.kind === 'file' && isImagePath(selectedEntry.path) && onOpenInImageEditor && (
+						<button type='button' onClick={() => handleOpenInImageEditor(selectedEntry.path)}>
 							Open In Image Editor
 						</button>
 					)}
-					{selectedFilePath && !selectedFileIsImage && onOpenInEditor && (
-						<button type='button' onClick={() => handleOpenInEditor(selectedFilePath)}>
+					{selectedEntry?.kind === 'file' && !isImagePath(selectedEntry.path) && onOpenInEditor && (
+						<button type='button' onClick={() => handleOpenInEditor(selectedEntry.path)}>
 							Open In Editor App
 						</button>
 					)}
+					{selectedFilePath && selectedFileIsImage && imagePreviewDataUrl ? (
+						<div className='files-image-preview'>
+							<img src={imagePreviewDataUrl} alt={selectedFilePath} />
+						</div>
+					) : null}
 					<textarea
 						value={fileContent}
 						onChange={(event) => setFileContent(event.target.value)}
 						disabled={!selectedFilePath || selectedFileIsImage}
-						placeholder={selectedFileIsImage ? 'Binary image selected. Open in Image Editor.' : undefined}
+						placeholder={
+							selectedFileIsImage
+								? 'Binary image selected. Open in Image Editor.'
+								: 'Select a text file and load preview.'
+						}
 					/>
 					<button
 						type='button'

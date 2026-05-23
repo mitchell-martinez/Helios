@@ -30,7 +30,7 @@ export function LoginView({
 				<h2>Sign in to helios</h2>
 				<p>
 					Default test users: owner/admin/member/viewer with password
-					username123!
+					&lt;username&gt;123! (for example, owner123!)
 				</p>
 				<label>
 					Username

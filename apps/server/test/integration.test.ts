@@ -530,4 +530,127 @@ describe('server integration', () => {
 			),
 		).toBe(true);
 	});
+
+	it('stores desktop preferences per user and supports targeted patch updates', async () => {
+		const ownerCookie = await loginAndGetCookie('owner', 'owner123!');
+		const adminCookie = await loginAndGetCookie('admin', 'admin123!');
+
+		const ownerDefaults = await app.inject({
+			method: 'GET',
+			url: '/api/user/preferences',
+			headers: { cookie: ownerCookie },
+		});
+		expect(ownerDefaults.statusCode).toBe(200);
+		expect(ownerDefaults.json()).toMatchObject({
+			shortcuts: [],
+			widgets: [],
+			wallpaper: null,
+		});
+
+		const ownerPut = await app.inject({
+			method: 'PUT',
+			url: '/api/user/preferences',
+			headers: { cookie: ownerCookie },
+			payload: {
+				preferences: {
+					shortcuts: [
+						{
+							id: 'shortcut-app-calculator',
+							kind: 'app',
+							label: 'Calc',
+							appId: 'calculator',
+							position: { x: 48, y: 60 },
+							icon: {
+								source: 'builtin',
+								value: 'calculator',
+							},
+						},
+					],
+					widgets: [
+						{
+							id: 'widget-clock-1',
+							type: 'clock',
+							x: 640,
+							y: 40,
+							width: 260,
+							height: 160,
+							settings: {},
+						},
+					],
+					wallpaper: {
+						source: 'builtin',
+						value: 'onyx-dunes',
+						mode: 'fill',
+					},
+					updatedAt: new Date().toISOString(),
+				},
+			},
+		});
+		expect(ownerPut.statusCode).toBe(200);
+		expect(ownerPut.json()).toMatchObject({
+			shortcuts: [
+				{
+					id: 'shortcut-app-calculator',
+					appId: 'calculator',
+				},
+			],
+			wallpaper: {
+				value: 'onyx-dunes',
+			},
+		});
+
+		const ownerPatchShortcuts = await app.inject({
+			method: 'PATCH',
+			url: '/api/user/preferences/shortcuts',
+			headers: { cookie: ownerCookie },
+			payload: {
+				shortcuts: [
+					{
+						id: 'shortcut-file-readme',
+						kind: 'file',
+						label: 'Readme',
+						path: '/docs/readme.txt',
+						position: { x: 120, y: 120 },
+					},
+				],
+			},
+		});
+		expect(ownerPatchShortcuts.statusCode).toBe(200);
+		expect(ownerPatchShortcuts.json()).toMatchObject({
+			shortcuts: [
+				{
+					id: 'shortcut-file-readme',
+					path: '/docs/readme.txt',
+				},
+			],
+			widgets: [
+				{
+					id: 'widget-clock-1',
+				},
+			],
+		});
+
+		const ownerPatchWallpaper = await app.inject({
+			method: 'PATCH',
+			url: '/api/user/preferences/wallpaper',
+			headers: { cookie: ownerCookie },
+			payload: {
+				wallpaper: null,
+			},
+		});
+		expect(ownerPatchWallpaper.statusCode).toBe(200);
+		expect(ownerPatchWallpaper.json()).toMatchObject({ wallpaper: null });
+
+		const adminStillDefault = await app.inject({
+			method: 'GET',
+			url: '/api/user/preferences',
+			headers: { cookie: adminCookie },
+		});
+		expect(adminStillDefault.statusCode).toBe(200);
+		expect(adminStillDefault.json()).toMatchObject({
+			shortcuts: [],
+			widgets: [],
+			wallpaper: null,
+		});
+	});
 });
