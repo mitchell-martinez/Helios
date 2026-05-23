@@ -3,7 +3,6 @@ import { ThemeProvider, defaultTokens } from '@helios/ui-kit';
 import { useEffect, useMemo, useState } from 'react';
 import { LoginView } from '../features/auth/ui/LoginView';
 import { DesktopShell } from '../features/shell/ui/DesktopShell';
-import { ThemeSwitcher } from '../features/theme/ui/ThemeSwitcher';
 import { ApiError, apiGet, apiPost, apiPut } from '../shared/api/client';
 
 type AuthenticatedUser = {
@@ -65,11 +64,6 @@ export function App(): JSX.Element {
 
 	const visibleApps = useMemo(
 		() => apps.filter((app) => !CONTROL_PANEL_ALIASES.has(app.id) || app.id === 'control'),
-		[apps],
-	);
-
-	const appCenterApp = useMemo(
-		() => apps.find((app) => app.id === 'control') ?? null,
 		[apps],
 	);
 
@@ -205,14 +199,6 @@ export function App(): JSX.Element {
 		setAuthLoading(false);
 	}
 
-	function requestAppLaunch(appId: string): void {
-		const resolvedAppId = CONTROL_PANEL_ALIASES.has(appId) ? 'control' : appId;
-		setLaunchRequest({
-			appId: resolvedAppId,
-			token: Date.now(),
-		});
-	}
-
 	async function refreshCurrentUser(): Promise<void> {
 		try {
 			const response = await apiGet<AuthResponse>('/api/auth/me');
@@ -278,24 +264,6 @@ export function App(): JSX.Element {
 						</p>
 					</div>
 					<div className='toolbar-actions'>
-						<button
-							type='button'
-							onClick={() => requestAppLaunch('control')}
-							disabled={!appCenterApp?.canLaunch}
-							title={
-								appCenterApp?.canLaunch
-									? 'Open Application Centre'
-									: appCenterApp
-										? `Missing capabilities: ${appCenterApp.missingCapabilities.join(', ')}`
-										: 'Application Centre is unavailable'
-							}
-						>
-							Application Centre
-						</button>
-						<ThemeSwitcher
-							onThemeChange={handleThemeChange}
-							canWriteTheme={canWriteTheme}
-						/>
 						<button type='button' onClick={() => void handleLogout()}>
 							Sign out
 						</button>

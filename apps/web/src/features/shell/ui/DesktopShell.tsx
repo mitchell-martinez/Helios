@@ -106,6 +106,18 @@ type DesktopContextMenuState = {
 	y: number;
 };
 
+type TaskbarGroupContextMenuState = {
+	x: number;
+	y: number;
+	group: TaskbarWindowGroup;
+};
+
+type ApplicationContextMenuState = {
+	x: number;
+	y: number;
+	app: DiscoverableApp;
+};
+
 type TaskbarWindowGroup = {
 	appId: string;
 	title: string;
@@ -241,6 +253,21 @@ function clampPosition(
 	};
 }
 
+function clampContextMenuPosition(
+	x: number,
+	y: number,
+	estimatedWidth: number,
+	estimatedHeight: number,
+): { x: number; y: number } {
+	const margin = 8;
+	const maxX = Math.max(margin, window.innerWidth - estimatedWidth - margin);
+	const maxY = Math.max(margin, window.innerHeight - estimatedHeight - margin);
+	return {
+		x: Math.min(maxX, Math.max(margin, x)),
+		y: Math.min(maxY, Math.max(margin, y)),
+	};
+}
+
 function canvasBackgroundSizing(mode: DesktopWallpaperMode): Pick<CSSProperties, 'backgroundSize' | 'backgroundPosition' | 'backgroundRepeat'> {
 	switch (mode) {
 		case 'fit':
@@ -297,6 +324,10 @@ export function DesktopShell({
 		useState<IconContextMenuState | null>(null);
 	const [desktopContextMenu, setDesktopContextMenu] =
 		useState<DesktopContextMenuState | null>(null);
+	const [taskbarGroupContextMenu, setTaskbarGroupContextMenu] =
+		useState<TaskbarGroupContextMenuState | null>(null);
+	const [applicationContextMenu, setApplicationContextMenu] =
+		useState<ApplicationContextMenuState | null>(null);
 	const [taskbarOpenCategory, setTaskbarOpenCategory] = useState<DiscoverableApp['category'] | null>(null);
 	const [openGroupMenuAppId, setOpenGroupMenuAppId] = useState<string | null>(null);
 	const [showMoreOpen, setShowMoreOpen] = useState(false);
@@ -322,6 +353,7 @@ export function DesktopShell({
 		minimizeWindow,
 		toggleMaximizeWindow,
 		restoreWindow,
+		terminateWindow,
 		restoreWorkspaceSession,
 	} = useShellStore();
 
@@ -587,14 +619,21 @@ export function DesktopShell({
 			if (!(target instanceof Element)) {
 				setIconContextMenu(null);
 				setDesktopContextMenu(null);
+				setTaskbarGroupContextMenu(null);
+				setApplicationContextMenu(null);
 				setOpenGroupMenuAppId(null);
 				setShowMoreOpen(false);
+				if (applicationsMenuRef.current) {
+					applicationsMenuRef.current.open = false;
+				}
 				return;
 			}
 
 			if (
 				target.closest('.desktop-context-menu') ||
 				target.closest('.desktop-icon-slot') ||
+				target.closest('.taskbar-context-menu') ||
+				target.closest('.applications-menu--taskbar') ||
 				target.closest('.taskbar-group-menu') ||
 				target.closest('.taskbar-show-more-menu')
 			) {
@@ -603,16 +642,26 @@ export function DesktopShell({
 
 			setIconContextMenu(null);
 			setDesktopContextMenu(null);
+			setTaskbarGroupContextMenu(null);
+			setApplicationContextMenu(null);
 			setOpenGroupMenuAppId(null);
 			setShowMoreOpen(false);
+			if (applicationsMenuRef.current) {
+				applicationsMenuRef.current.open = false;
+			}
 		};
 
 		const onWindowKeyDown = (event: KeyboardEvent): void => {
 			if (event.key === 'Escape') {
 				setIconContextMenu(null);
 				setDesktopContextMenu(null);
+				setTaskbarGroupContextMenu(null);
+				setApplicationContextMenu(null);
 				setOpenGroupMenuAppId(null);
 				setShowMoreOpen(false);
+				if (applicationsMenuRef.current) {
+					applicationsMenuRef.current.open = false;
+				}
 			}
 		};
 
@@ -841,24 +890,69 @@ export function DesktopShell({
 	): void {
 		event.preventDefault();
 		setDesktopContextMenu(null);
+			setTaskbarGroupContextMenu(null);
+			setApplicationContextMenu(null);
+			const nextPosition = clampContextMenuPosition(event.clientX, event.clientY, 220, 190);
 		setIconContextMenu({
-			x: event.clientX,
-			y: event.clientY,
+				x: nextPosition.x,
+				y: nextPosition.y,
 			icon,
 		});
 	}
 
 	function handleCanvasContextMenu(event: ReactMouseEvent<HTMLElement>): void {
-		if (event.target !== event.currentTarget) {
+			const target = event.target;
+			if (!(target instanceof Element)) {
+				return;
+			}
+
+			if (target.closest('.desktop-icon-slot')) {
 			return;
 		}
 
 		event.preventDefault();
 		setIconContextMenu(null);
+		setTaskbarGroupContextMenu(null);
+		setApplicationContextMenu(null);
+			const nextPosition = clampContextMenuPosition(event.clientX, event.clientY, 280, 360);
 		setDesktopContextMenu({
-			x: event.clientX,
-			y: event.clientY,
+				x: nextPosition.x,
+				y: nextPosition.y,
 		});
+	}
+
+	async function createDesktopFolder(): Promise<void> {
+		const name = `New Folder ${new Date().toISOString().slice(11, 19).replace(/:/g, '-')}`;
+		try {
+			await apiPost<{ path: string }, { path: string }>(
+				'/api/files/directories',
+				{ path: `/${name}` },
+			);
+			setError(null);
+		} catch (requestError) {
+			setError(
+				requestError instanceof Error
+					? requestError.message
+					: 'Could not create folder',
+			);
+		}
+	}
+
+	async function createDesktopFile(): Promise<void> {
+		const name = `New File ${new Date().toISOString().slice(11, 19).replace(/:/g, '-')}.txt`;
+		try {
+			await apiPost<{ path: string }, { path: string }>(
+				'/api/files/files',
+				{ path: `/${name}` },
+			);
+			setError(null);
+		} catch (requestError) {
+			setError(
+				requestError instanceof Error
+					? requestError.message
+					: 'Could not create file',
+			);
+		}
 	}
 
 	function handleCanvasDragOver(event: ReactDragEvent<HTMLElement>): void {
@@ -910,6 +1004,14 @@ export function DesktopShell({
 			);
 			return false;
 		}
+	}
+
+	async function handleLaunchFromApplicationsMenu(app: DiscoverableApp): Promise<void> {
+		if (applicationsMenuRef.current) {
+			applicationsMenuRef.current.open = false;
+		}
+		setApplicationContextMenu(null);
+		await handleLaunch(app);
 	}
 
 	async function handleOpenFileInEditor(path: string): Promise<void> {
@@ -1282,6 +1384,26 @@ export function DesktopShell({
 		setShowMoreOpen(false);
 	}
 
+	function openAllInGroup(group: TaskbarWindowGroup): void {
+		const sorted = [...group.windows].sort((left, right) => left.zIndex - right.zIndex);
+		for (const windowItem of sorted) {
+			restoreWindow(windowItem.id);
+		}
+		const top = sorted[sorted.length - 1];
+		if (top) {
+			focusWindow(top.id);
+		}
+		setTaskbarGroupContextMenu(null);
+	}
+
+	function closeAllInGroup(group: TaskbarWindowGroup): void {
+		for (const windowItem of group.windows) {
+			terminateWindow(windowItem.id);
+		}
+		setTaskbarGroupContextMenu(null);
+		setOpenGroupMenuAppId(null);
+	}
+
 	function minimizeAllWindows(): void {
 		for (const windowItem of windows) {
 			if (!windowItem.minimized) {
@@ -1408,6 +1530,39 @@ export function DesktopShell({
 							type='button'
 							className='desktop-context-item'
 							onClick={() => {
+								const settingsApp = apps.find((app) => app.id === 'control');
+								if (settingsApp) {
+									void handleLaunch(settingsApp);
+								}
+								setDesktopContextMenu(null);
+							}}
+						>
+							Open Settings
+						</button>
+						<button
+							type='button'
+							className='desktop-context-item'
+							onClick={() => {
+								void createDesktopFolder();
+								setDesktopContextMenu(null);
+							}}
+						>
+							New Folder
+						</button>
+						<button
+							type='button'
+							className='desktop-context-item'
+							onClick={() => {
+								void createDesktopFile();
+								setDesktopContextMenu(null);
+							}}
+						>
+							New File
+						</button>
+						<button
+							type='button'
+							className='desktop-context-item'
+							onClick={() => {
 								setDesktopContextMenu(null);
 								void loadDesktopPreferences();
 							}}
@@ -1438,6 +1593,109 @@ export function DesktopShell({
 								Add {app.name} to desktop
 							</button>
 						))}
+					</div>
+				) : null}
+				{taskbarGroupContextMenu ? (
+					<div
+						className='desktop-context-menu taskbar-context-menu'
+						style={{
+							left: `${taskbarGroupContextMenu.x}px`,
+							top: `${taskbarGroupContextMenu.y}px`,
+						}}
+						role='menu'
+					>
+						{taskbarGroupContextMenu.group.windows.length > 1 ? (
+							<>
+								<button
+									type='button'
+									className='desktop-context-item'
+									onClick={() => {
+										openAllInGroup(taskbarGroupContextMenu.group);
+									}}
+								>
+									Open All
+								</button>
+								<button
+									type='button'
+									className='desktop-context-item desktop-context-item--danger'
+									onClick={() => {
+										closeAllInGroup(taskbarGroupContextMenu.group);
+									}}
+								>
+									Close All
+								</button>
+							</>
+						) : (
+							<>
+								<button
+									type='button'
+									className='desktop-context-item'
+									onClick={() => {
+										const first = taskbarGroupContextMenu.group.windows[0];
+										if (first) {
+											restoreAndFocusWindow(first.id);
+										}
+										setTaskbarGroupContextMenu(null);
+									}}
+								>
+									Open
+								</button>
+								<button
+									type='button'
+									className='desktop-context-item desktop-context-item--danger'
+									onClick={() => {
+										const first = taskbarGroupContextMenu.group.windows[0];
+										if (first) {
+											terminateWindow(first.id);
+										}
+										setTaskbarGroupContextMenu(null);
+									}}
+								>
+									Close
+								</button>
+							</>
+						)}
+					</div>
+				) : null}
+				{applicationContextMenu ? (
+					<div
+						className='desktop-context-menu taskbar-context-menu'
+						style={{
+							left: `${applicationContextMenu.x}px`,
+							top: `${applicationContextMenu.y}px`,
+						}}
+						role='menu'
+					>
+						<button
+							type='button'
+							className='desktop-context-item'
+							onClick={() => {
+								void handleLaunchFromApplicationsMenu(applicationContextMenu.app);
+							}}
+						>
+							Open
+						</button>
+						<button
+							type='button'
+							className='desktop-context-item'
+							onClick={() => {
+								if (!canvasRef.current) {
+									return;
+								}
+								const rect = canvasRef.current.getBoundingClientRect();
+								const position = clampPosition(
+									snapToGrid({
+										x: Math.round(applicationContextMenu.x - rect.left),
+										y: Math.round(applicationContextMenu.y - rect.top),
+									}),
+									rect,
+								);
+								void addAppShortcutToDesktop(applicationContextMenu.app, position);
+								setApplicationContextMenu(null);
+							}}
+						>
+							Pin To Desktop
+						</button>
 					</div>
 				) : null}
 				{windows
@@ -1550,7 +1808,22 @@ export function DesktopShell({
 																	className='applications-menu-item'
 																	disabled={!app.canLaunch}
 																	onClick={() => {
-																		void handleLaunch(app);
+																		void handleLaunchFromApplicationsMenu(app);
+																	}}
+																	onContextMenu={(event) => {
+																		event.preventDefault();
+																		setTaskbarGroupContextMenu(null);
+																		const nextPosition = clampContextMenuPosition(
+																			event.clientX,
+																			event.clientY,
+																			210,
+																			120,
+																		);
+																		setApplicationContextMenu({
+																			x: nextPosition.x,
+																			y: nextPosition.y,
+																			app,
+																		});
 																	}}
 																	title={
 																		app.canLaunch
@@ -1596,6 +1869,22 @@ export function DesktopShell({
 										}}
 										onClick={() => {
 											handleTaskbarGroupClick(group);
+											setTaskbarGroupContextMenu(null);
+										}}
+										onContextMenu={(event) => {
+											event.preventDefault();
+											setApplicationContextMenu(null);
+											const nextPosition = clampContextMenuPosition(
+												event.clientX,
+												event.clientY,
+												220,
+												150,
+											);
+											setTaskbarGroupContextMenu({
+												x: nextPosition.x,
+												y: nextPosition.y,
+												group,
+											});
 										}}
 									>
 										<span>{group.title}</span>
@@ -1657,6 +1946,21 @@ export function DesktopShell({
 													type='button'
 													className='taskbar-group-menu-item'
 													onClick={() => restoreAndFocusWindow(topInstance.id)}
+														onContextMenu={(event) => {
+															event.preventDefault();
+															setApplicationContextMenu(null);
+															const nextPosition = clampContextMenuPosition(
+																event.clientX,
+																event.clientY,
+																220,
+																150,
+															);
+															setTaskbarGroupContextMenu({
+																x: nextPosition.x,
+																y: nextPosition.y,
+																group,
+															});
+														}}
 												>
 													<span>{group.title}</span>
 													{group.windows.length > 1 ? <small>{group.windows.length} windows</small> : null}
